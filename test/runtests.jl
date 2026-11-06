@@ -72,6 +72,44 @@ end
         @test_throws ArgumentError spec_section(path, "bad\\E")
     end
 
+    @testset "spec summary contract" begin
+        # scripts/validate_gnn_spec.py consumes exactly these key=value lines,
+        # so the key set and order are part of the contract.
+        lines = split(spec_summary(), '\n'; keepempty = false)
+        @test [String(first(split(line, '='; limit = 2))) for line in lines] ==
+              ["model_name", "prior_a", "prior_b", "theta_true", "n_observations", "seed"]
+        @test lines[1] == "model_name=" * spec_model_name()
+        expected = (
+            PARAMETERS.prior_a,
+            PARAMETERS.prior_b,
+            PARAMETERS.theta_true,
+            PARAMETERS.n_observations,
+            PARAMETERS.seed,
+        )
+        for (line, value) in zip(lines[2:end], expected)
+            number = tryparse(Float64, String(last(split(line, '='; limit = 2))))
+            @test number !== nothing
+            @test number == value
+        end
+    end
+
+    @testset "spec reader rejects malformed declarations" begin
+        path = joinpath(mktempdir(), "malformed.gnn.md")
+        write(
+            path,
+            "# GNN Specification: malformed\n\n## InitialParameterization\n\na = { (not-a-number) }\n",
+        )
+        @test_throws ArgumentError spec_scalar(path, "a")
+        @test_throws ArgumentError spec_parameters(path)
+    end
+
+    @testset "spec reader handles a truncated document" begin
+        path = joinpath(mktempdir(), "truncated.gnn.md")
+        write(path, "# GNN Specification: truncated\n\n## InitialParameterization\n")
+        @test spec_section(path, "InitialParameterization") == ""
+        @test_throws ArgumentError spec_scalar(path, "a")
+    end
+
     @testset "scalar declarations preserve the native numeric contract" begin
         source = read(SPEC_PATH, String)
         function with_scalar(check, key, literal)
