@@ -21,7 +21,7 @@ This repository is a small public Julia project environment for Active Inference
 - Keep dependency changes in `Project.toml` and document their purpose.
 - Change the model in `specs/coin_flip.gnn.md` first, then the reader expectations in `scripts/validate_gnn_spec.py`, the recorded example output, and the docs in the same change. Never leave the document describing a model the code does not implement.
 - When source code or tests change, update the getting-started guide and this file.
-- Add gate behavior to `run.sh` and document it in `docs/gate.md`; never put a second copy of an arm's command in the workflow or the docs.
+- Add gate behavior to `run.sh` and document it in `docs/guides/gate.md`; never put a second copy of an arm's command in the workflow or the docs.
 - Do not hand-write measured numbers. `./run.sh measure` writes `docs/_generated/gate.md`, and the `docs` arm fails when the table disagrees with its receipt.
 - `full` must explicitly select the full suite regardless of inherited `ACTINF_RXINFER_TEST_ARM`. Provisioning must invalidate stale success markers before mutation and publish a replacement only after every step succeeds; `test/test_run_gate.py` covers these transitions.
 - Keep checked-bootstrap and complete-manifest admission across every direct and child entry. Execute the same checked bytes under a non-GNN identity and keep actual GNN calls inside qualification through exit revalidation. Installed-origin failure never authorizes source fallback. Explicit-source proof does not certify an installed runtime, hosted delivery or scientific execution.
@@ -30,7 +30,7 @@ This repository is a small public Julia project environment for Active Inference
 ## Verification
 
 `./run.sh` is the only gate entry point; every arm runs one command and CI runs
-the same script (`docs/gate.md` documents each arm, CI job, and environment).
+the same script (`docs/guides/gate.md` documents each arm, CI job, and environment).
 
 ```sh
 ./run.sh lint                                        # syntax checks, no package loading
@@ -49,7 +49,7 @@ Explicit `GNN_ORIGIN_MODE=source` requires a runtime and `GNN_PACKAGE_ROOT`
 and reports narrower evidence. Missing resources or admission exit `2`, never pass.
 The GNN arm checks the live tag by default. For an offline launch, prepare
 the pinned tag in a Git store with the upstream origin and pass
-`GNN_TAG_STORE` as described in [the gate guide](docs/gate.md).
+`GNN_TAG_STORE` as described in [the gate guide](docs/guides/gate.md).
 The example is exercised by the `full` arm, which includes [`examples/coin_flip.jl`](examples/coin_flip.jl) in its last
 testset. Wall times are measured, not estimated: run `./run.sh measure` and read
 [`docs/_generated/gate.md`](docs/_generated/gate.md) instead of writing a number

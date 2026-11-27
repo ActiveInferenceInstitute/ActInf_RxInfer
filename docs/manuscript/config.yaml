@@ -1,0 +1,24 @@
+paper:
+  title: A Beta–Bernoulli Reference Check for RxInfer and Generalized Notation Notation
+  subtitle: A declared model and an analytic check of message passing in Julia
+authors:
+- name: Active Inference Institute
+publication:
+  repository_url: https://github.com/ActiveInferenceInstitute/ActInf_RxInfer
+  release_status: unreleased
+metadata:
+  language: en
+  license: MIT
+keywords:
+- RxInfer
+- Bayesian inference
+- Beta–Bernoulli
+- generative model
+manuscript_dir: docs/manuscript
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false

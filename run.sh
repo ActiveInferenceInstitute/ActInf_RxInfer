@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The repository gate. Every arm runs one command and CI runs this script, so
-# there is no second copy of any command. Documentation: docs/gate.md.
+# there is no second copy of any command. Documentation: docs/guides/gate.md.
 #
 # usage:begin
 #   ./run.sh                default arm: lint, then the fast tests

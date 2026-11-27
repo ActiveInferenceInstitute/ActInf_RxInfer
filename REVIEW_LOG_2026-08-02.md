@@ -100,7 +100,7 @@ The deferred heavy Julia work was executed after the initial pass, and the repos
    ```
 
    Reproducible across repeated runs (fixed seed). The inferred mean implies 371 heads in the seeded sample; the 95% credible interval contains the true bias.
-5. Documentation updated to reflect the new state: README (Status, new Example section), `docs/getting_started.md`, `docs/index.md`, `AGENTS.md`, `TO-DO.md`.
+5. Documentation updated to reflect the new state: README (Status, new Example section), `docs/guides/getting_started.md`, `docs/index.md`, `AGENTS.md`, `TO-DO.md`.
 
 ## Phase 4 — Verification & push
 

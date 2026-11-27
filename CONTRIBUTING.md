@@ -27,7 +27,7 @@ Run the gate from the repository root and report the arms as they are:
 ./run.sh all        # lint, full, docs, gnn
 ```
 
-[`docs/gate.md`](docs/gate.md) lists every arm and what it proves. The `gnn` arm needs a pinned parser runtime or checkout, and exits `2` when it has neither; that is "not run", never a pass. `examples/coin_flip.jl` is exercised by the `full` arm.
+[`docs/guides/gate.md`](docs/guides/gate.md) lists every arm and what it proves. The `gnn` arm needs a pinned parser runtime or checkout, and exits `2` when it has neither; that is "not run", never a pass. `examples/coin_flip.jl` is exercised by the `full` arm.
 
 ## Documentation changes
 
