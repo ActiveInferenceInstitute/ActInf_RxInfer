@@ -12,7 +12,7 @@ Two arms select the work through `ACTINF_RXINFER_TEST_ARM`:
 - `./run.sh full` runs every testset through `Pkg.test()`; CI runs this arm on
   Julia 1.10 and on stable.
 
-Neither arm is a separate file. `docs/gate.md` documents both, and
+Neither arm is a separate file. `docs/guides/gate.md` documents both, and
 `examples/coin_flip.jl` is exercised by the last testset of the full arm.
 
 The producer owns pin normalization; consumer tests do not restore a second

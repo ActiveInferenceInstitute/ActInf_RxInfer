@@ -96,7 +96,7 @@ The gate uses a live tag check or an explicitly prepared `GNN_TAG_STORE` whose
 single upstream origin and peeled tag match the pin. A missing tag, incorrect
 origin or mismatched commit fails. Direct validator use without a tag option
 records `tag_binding.status=unresolvable-offline`, not upstream tag verification.
-See [`gate.md`](gate.md) for offline/cache rules and required launch inputs.
+See [`gate.md`](../guides/gate.md) for offline/cache rules and required launch inputs.
 
 Exit codes are `0` pass, `1` conformance failure, and `2` pinned runtime,
 requested Julia reader, or requested remote tag resolution unavailable — an unavailable run is reported as not run,
@@ -105,14 +105,14 @@ never as a pass.
 ## In CI
 
 The check is the `gnn-conformance` job, displayed as `gnn conformance (pinned)`,
-in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). The job installs
+in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml). The job installs
 Python 3.12 and `uv` through
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`
 (pinned by commit), sets up Julia, and runs `./run.sh gnn`. The launch must
 separately supply both reviewed resource files; local source-mode acceptance
 does not establish hosted delivery. Missing resources or runtime fail, not skip.
 What the job parses, and what it deliberately does not scan, is recorded in
-[`.github/GNN.md`](../.github/GNN.md).
+[`.github/GNN.md`](../../.github/GNN.md).
 
 ## What the validation checks
 

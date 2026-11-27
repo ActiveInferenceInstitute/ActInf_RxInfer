@@ -18,5 +18,5 @@ required and fails (exit `2`, "not run") rather than skips when the runtime
 cannot be provisioned.
 
 Arms, environments, and the measured wall times are documented in
-[`../../docs/gate.md`](../../docs/gate.md) and
+[`../../docs/guides/gate.md`](../../docs/guides/gate.md) and
 [`../../docs/_generated/gate.md`](../../docs/_generated/gate.md).

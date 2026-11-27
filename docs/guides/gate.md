@@ -1,6 +1,6 @@
 # Gate
 
-`./run.sh` is the only gate entry point. Each arm runs one command, and the
+`../run.sh` is the only gate entry point. Each arm runs one command, and the
 workflow `.github/workflows/ci.yml` runs the same script, so no command is
 written twice. The arms are independent: CI runs them in separate jobs, and a
 local run can execute one arm at a time.
@@ -11,7 +11,7 @@ local run can execute one arm at a time.
 ```
 
 `./run.sh --help` prints the arm list and the environment variables. The
-measurements for this host live in [the generated record](_generated/gate.md);
+measurements for this host live in [the generated record](../_generated/gate.md);
 do not copy numbers from it into prose, and do not edit it by hand.
 
 ## Arms
@@ -64,7 +64,7 @@ need independently admitted delivery of both reviewed resources.
 
 The default gate checks the live upstream tag. For an offline run, prepare
 a Git store while online by fetching the exact tag from the repository in
-[the pin](../specs/gnn-pin.json). Keep its `origin` set to that repository.
+[the pin](../../specs/gnn-pin.json). Keep its `origin` set to that repository.
 Compare the fetched tag's peeled commit with the live upstream advertisement
 and the pin before the offline run. Pass its absolute path as
 `GNN_TAG_STORE=/path/to/prepared/store ./run.sh gnn` with the pinned runtime
