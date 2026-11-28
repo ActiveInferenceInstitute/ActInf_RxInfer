@@ -4,7 +4,7 @@
 
 - [Julia 1.10 or later](https://julialang.org/downloads/) (1.10 is the current long-term support release)
 - Git
-- Python 3.10 or later, only for the pinned GNN validation script
+- Python 3.12 or later for the pinned GNN runtime
 
 The Julia version requirement is declared in [`Project.toml`](../../Project.toml).
 
@@ -79,8 +79,8 @@ Validate the committed document with the pinned upstream parser:
 ```
 
 The arm runs model conformance, the standalone reviewed producer checker and
-regressions in that order. Supply independently frozen `GNN_BOOTSTRAP` and
-`GNN_SOURCE_MANIFEST` inputs first. Installed mode uses `GNN_RUNTIME_PYTHON`
+regressions in that order. Supply the separately verified release resources
+through `GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST`. Installed mode uses `GNN_RUNTIME_PYTHON`
 or canonical-repository `uv` provisioning. Local-checkout provisioning through
 `GNN_ROOT` is rejected before cache mutation because it cannot prove that origin.
 `GNN_ORIGIN_MODE=source` instead requires an explicit runtime and

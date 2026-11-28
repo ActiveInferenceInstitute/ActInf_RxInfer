@@ -22,10 +22,10 @@ from typing import Any, Iterator
 ROOT = Path(__file__).resolve().parents[1]
 PIN_PATH = ROOT / "specs" / "gnn-pin.json"
 REPOSITORY = "ActiveInferenceInstitute/Generalized_Notation_Notation"
-COMMIT = "75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf"
-TAG = "v5.1.0"
-BOOTSTRAP_SHA256 = "f638d4c01fe7de31e43d793e59bf382d0c3d1a82f365c59238334a2b40adfb37"
-MANIFEST_SHA256 = "43b33c0b2b40386afa3f306fec4cc13bc1fd7c3b570fbf11d5008bad5c8e6b51"
+COMMIT = "4a7cccce6d4d7cb483f00323ec5cdd79300f3464"
+TAG = "v5.2.0"
+BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
+MANIFEST_SHA256 = "74fe9edcefe7ef4c6fcdd56934bbcf5230bfef7eeab747836a0a016e64a8659b"
 
 
 class Unavailable(RuntimeError):
@@ -39,7 +39,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     )
     parser.add_argument(
         "--gnn-source-manifest", type=Path, default=os.environ.get("GNN_SOURCE_MANIFEST"),
-        help="independently frozen complete v5.1.0 manifest ($GNN_SOURCE_MANIFEST)",
+        help="independently frozen complete v5.2.0 manifest ($GNN_SOURCE_MANIFEST)",
     )
     parser.add_argument(
         "--gnn-origin-mode", choices=("installed", "source"),
@@ -96,7 +96,7 @@ def load_bootstrap(path: Path | None) -> types.ModuleType:
 def _read_pin(bootstrap: types.ModuleType, path: Path) -> Any:
     pin = bootstrap.read_pin(path)
     if (pin.repository, pin.commit, pin.tag) != (REPOSITORY, COMMIT, TAG):
-        raise Unavailable("source-pin-mismatch: the reviewed resources bind only the current v5.1.0 pin")
+        raise Unavailable("source-pin-mismatch: the reviewed resources bind only the current v5.2.0 pin")
     if not pin.raw.get("language_version") or not pin.raw.get("parser_files"):
         raise Unavailable("the model pin requires language_version and parser_files")
     return pin
