@@ -43,7 +43,7 @@ runs everything. Direct test-suite invocation accepts `fast` and `full`
 Both GNN verdict steps use the same selected runtime and independently frozen
 `GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST` resources. The adapter checks the
 bootstrap SHA-256 and compiles those exact bytes as a non-GNN module before
-reading the pin or importing GNN. It binds the complete v5.1.0 manifest, not an
+reading the pin or importing GNN. It binds the complete v5.2.0 manifest, not an
 inventory inferred from the runtime.
 
 Installed mode is the default: `GNN_RUNTIME_PYTHON` selects an existing
@@ -58,9 +58,11 @@ never falls back to source.
 
 The model probe and producer checker keep actual imports and verdict calls
 inside their qualified lifetime through exit revalidation. Missing resources
-or unavailable runtime/admission exit `2` and report not run. Source/import
-qualification is not scientific execution attestation. Hosted launches still
-need independently admitted delivery of both reviewed resources.
+or unavailable runtime/admission exit `2` and report not run. The
+`gnn-conformance` job downloads both reviewed assets, verifies their pinned
+SHA-256 digests, and passes them to the gate. For an offline launch, retain
+those verified files and pass their paths as `GNN_BOOTSTRAP` and
+`GNN_SOURCE_MANIFEST`. [GNN v5.2.0 release assets](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.2.0)
 
 The default gate checks the live upstream tag. For an offline run, prepare
 a Git store while online by fetching the exact tag from the repository in
@@ -77,7 +79,7 @@ tag, incorrect origin, or mismatched commit fails the gate.
 | --- | --- | --- |
 | `test` | `test (julia <version>)` | `./run.sh full` on Julia 1.10 and on stable |
 | `static` | `static (lint, docs)` | `./run.sh lint`, then `./run.sh docs` |
-| `gnn-conformance` | `gnn conformance (pinned)` | `./run.sh gnn`, provisioned from the pin |
+| `gnn-conformance` | `gnn conformance (pinned)` | `./run.sh gnn` with the pinned runtime and verified release assets |
 
 The `static` job uses the runner's `python3`; the `gnn` job installs Python and
 `uv` through
@@ -114,7 +116,7 @@ qualify Julia inference or an installed GNN parser; use their real arms for that
 | `GNN_RUNTIME_PYTHON` | `gnn` | Selected parser interpreter; required explicitly in source mode |
 | `GNN_TAG_STORE` | `gnn` | Prepared Git store holding the pinned tag, used instead of a live upstream lookup (offline run) |
 | `GNN_BOOTSTRAP` | `gnn` | Independently reviewed bootstrap; fixed digest in `scripts/gnn_source.py` |
-| `GNN_SOURCE_MANIFEST` | `gnn` | Independent complete v5.1.0 package manifest; fixed digest in the adapter |
+| `GNN_SOURCE_MANIFEST` | `gnn` | Independent complete v5.2.0 package manifest; fixed digest in the adapter |
 | `GNN_ORIGIN_MODE` | `gnn` | `installed` (default) or explicitly selected `source`; never automatic fallback |
 | `GNN_PACKAGE_ROOT` | `gnn` | Expected `gnn` directory; required in source mode |
 | `ACTINF_GATE_DIR` | `gnn` | Where a provisioned runtime is cached (default `.gate`, ignored by Git) |
