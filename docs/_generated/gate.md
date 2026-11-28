@@ -5,7 +5,7 @@
 Recorded 2026-11-12T16:22:25Z at commit `7085ab9ab7e3`, measured from the working tree, on Darwin/arm64 with Julia `julia version 1.13.3`, Python 3.15.2, uv `uv 0.13.7 (Homebrew 2026-11-03 aarch64-apple-darwin)`.
 
 One run per arm, wall time from process start to exit. The arms are
-described in [the gate guide](../gate.md).
+described in [the gate guide](../guides/gate.md).
 
 | Arm | Command | Wall time | Result | Notes |
 | --- | --- | --- | --- | --- |

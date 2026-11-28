@@ -6,7 +6,7 @@
 - Git
 - Python 3.10 or later, only for the pinned GNN validation script
 
-The Julia version requirement is declared in [`Project.toml`](../Project.toml).
+The Julia version requirement is declared in [`Project.toml`](../../Project.toml).
 
 ## Activate and instantiate
 
@@ -29,7 +29,7 @@ julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.status()'
 
 ## What is available now
 
-- [`specs/coin_flip.gnn.md`](../specs/coin_flip.gnn.md) — the generative model declared in Generalized Notation Notation (GNN).
+- [`specs/coin_flip.gnn.md`](../../specs/coin_flip.gnn.md) — the generative model declared in Generalized Notation Notation (GNN).
 - `src/ActInf_RxInfer.jl` — the package: `spec_*` readers, `coin_model`, `coin_data`, `coin_posterior`, and `analytic_posterior`.
 - `src/spec_reader.jl` — the dependency-free document reader.
 - `examples/coin_flip.jl` — the runnable example.
@@ -66,8 +66,8 @@ Run the tests:
 ./run.sh full        # every testset, through Pkg.test()
 ```
 
-`./run.sh` is the gate entry point; it runs the commands CI runs, and
-[`gate.md`](gate.md) lists every arm. `./run.sh` with no argument runs `lint`
+`../run.sh` is the gate entry point; it runs the commands CI runs, and
+[`gate.md`](gate.md) lists every arm. `../run.sh` with no argument runs `lint`
 and then `fast`.
 The `full` arm overrides an inherited `ACTINF_RXINFER_TEST_ARM=fast`, so it
 cannot silently omit message-passing testsets.
@@ -87,10 +87,10 @@ or canonical-repository `uv` provisioning. Local-checkout provisioning through
 `GNN_PACKAGE_ROOT`. Both modes guard all GNN imports and verdict calls through
 exit revalidation. Missing resources or unavailable admission exit `2`, never
 pass. Installed-origin failure does not enable source mode. See
-[`gnn.md`](gnn.md) and [`gate.md`](gate.md) for resource identities and proof limits.
+[`gnn.md`](../reference/gnn.md) and [`gate.md`](gate.md) for resource identities and proof limits.
 
 For upstream usage documentation and runnable examples, see [RxInfer documentation](https://docs.rxinfer.com/) and [RxInfer examples](https://examples.rxinfer.com/).
 
 ## Reproducibility note
 
-This repository intentionally does not commit `Manifest.toml`; it is ignored by [`.gitignore`](../.gitignore). The project-level version bounds in [`Project.toml`](../Project.toml) describe the supported dependency families, and the recorded example output names the versions it was produced with. Once reproducible application or research runs are added, the repository should decide whether a committed manifest is appropriate for those workflows.
+This repository intentionally does not commit `Manifest.toml`; it is ignored by [`.gitignore`](../../.gitignore). The project-level version bounds in [`Project.toml`](../../Project.toml) describe the supported dependency families, and the recorded example output names the versions it was produced with. Once reproducible application or research runs are added, the repository should decide whether a committed manifest is appropriate for those workflows.

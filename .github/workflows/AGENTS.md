@@ -1,7 +1,7 @@
 # AGENTS.md — `.github/workflows/`
 
 - Every job runs an arm of `run.sh`. Do not add a workflow step that repeats a
-  gate command; add or fix the arm and document it in `docs/gate.md`.
+  gate command; add or fix the arm and document it in `docs/guides/gate.md`.
 - Keep `src/spec_reader.jl` dependency free; the conformance job runs it with a
   bare `julia` binary.
 - The GNN job must install from `specs/gnn-pin.json` and verify the parser file

@@ -31,6 +31,6 @@ Rules:
   failure on either matrix entry is a real failure; do not pin a version to
   hide it.
 - Do not add a workflow step that repeats an arm's command. Add an arm to
-  `run.sh`, document it in `docs/gate.md`, and call it from the job.
+  `run.sh`, document it in `docs/guides/gate.md`, and call it from the job.
 - Actions are pinned by commit. `dependabot.yml` groups `github-actions`
   updates, including the composite action above.

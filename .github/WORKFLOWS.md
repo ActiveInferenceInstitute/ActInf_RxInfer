@@ -14,7 +14,7 @@ Jobs:
 | `gnn-conformance` | `gnn conformance (pinned)` | `./run.sh gnn` |
 
 The arms, their environments, and the measured wall times are documented in
-[`../docs/gate.md`](../docs/gate.md) and
+[`../docs/guides/gate.md`](../docs/guides/gate.md) and
 [`../docs/_generated/gate.md`](../docs/_generated/gate.md). CI rules are in
 [`AGENTS.md`](AGENTS.md); repository gates are in
 [`../AGENTS.md`](../AGENTS.md).

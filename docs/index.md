@@ -5,10 +5,10 @@ specification, the verification gate, and the records the gate produces.
 
 ## Guides
 
-- [Getting started](getting_started.md) — install Julia, activate the project, instantiate dependencies, run the example and tests, and inspect the environment.
-- [Gate](gate.md) — the `./run.sh` arms (`lint`, `fast`, `full`, `docs`, `gnn`, `measure`), their environments, and the CI mapping.
-- [Generalized Notation Notation](gnn.md) — the `specs/coin_flip.gnn.md` model declaration, the pinned parser record, and the validation commands.
-- [Resources](resources.md) — links to the upstream RxInfer ecosystem and Active Inference references used by this repository.
+- [Getting started](guides/getting_started.md) — install Julia, activate the project, instantiate dependencies, run the example and tests, and inspect the environment.
+- [Gate](guides/gate.md) — the `./run.sh` arms (`lint`, `fast`, `full`, `docs`, `gnn`, `measure`), their environments, and the CI mapping.
+- [Generalized Notation Notation](reference/gnn.md) — the `specs/coin_flip.gnn.md` model declaration, the pinned parser record, and the validation commands.
+- [Resources](reference/resources.md) — links to the upstream RxInfer ecosystem and Active Inference references used by this repository.
 
 ## Generated records
 
@@ -28,3 +28,13 @@ specification, the verification gate, and the records the gate produces.
 ## Current scope
 
 The repository provides a Julia `Project.toml` with the dependencies used for Active Inference and RxInfer work, a package entry point (`src/ActInf_RxInfer.jl`) with the Beta-Bernoulli model, a dependency-free GNN reader (`src/spec_reader.jl`), a runnable example (`examples/coin_flip.jl`), a test suite (`test/runtests.jl`), one GitHub Actions workflow (`.github/workflows/ci.yml`), the pinned GNN conformance check (`scripts/validate_gnn_spec.py`), and one gate entry point (`run.sh`). Documentation describes these artifacts rather than behavior that does not yet exist.
+
+## Manuscript
+
+- [Manuscript source and rendering](manuscript/README.md)
+- [Abstract](manuscript/00_abstract.md)
+- [Model and analytic prediction](manuscript/01_model.md)
+- [Executable example and evidence](manuscript/02_evidence.md)
+- [Interpretation and replay limits](manuscript/03_scope.md)
+- [References](manuscript/99_references.md)
+- [PDF preamble](manuscript/preamble.md)

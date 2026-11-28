@@ -15,7 +15,7 @@ Severity definitions:
 
 - [x] ✓ M1 — README is a bare two-line stub; add structure, static badges (MIT license, Julia), and verified external links. (`README.md`) — completed in `70dbd3a`.
 - [x] ✓ M2 — Dead doc domains `rxinfer.ml` / `docs.rxinfer.ml`; use verified `https://docs.rxinfer.com` and `https://examples.rxinfer.com` everywhere. (`docs/`, `README.md`) — completed in `70dbd3a`.
-- [x] ✓ M3 — InstituteOS GitHub URL returns 404 publicly; do not link it, describe the federation textually only. (`docs/resources.md`, `README.md`) — completed in `70dbd3a`.
+- [x] ✓ M3 — InstituteOS GitHub URL returns 404 publicly; do not link it, describe the federation textually only. (`docs/reference/resources.md`, `README.md`) — completed in `70dbd3a`.
 
 ## Medium
 
@@ -29,12 +29,12 @@ Severity definitions:
 
 ## Major
 
-- [x] ✓ L1 — Establish the `docs/` tree: index, getting-started guide (grounded in the verified environment), and curated resources page; wire cross-links README ↔ docs ↔ TO-DO ↔ CITATION. (`docs/index.md`, `docs/getting_started.md`, `docs/resources.md`) — completed in `70dbd3a`.
+- [x] ✓ L1 — Establish the `docs/` tree: index, getting-started guide (grounded in the verified environment), and curated resources page; wire cross-links README ↔ docs ↔ TO-DO ↔ CITATION. (`docs/index.md`, `docs/guides/getting_started.md`, `docs/reference/resources.md`) — completed in `70dbd3a`.
 - [x] ✓ L5 — One gate entry point (`run.sh`) with separately runnable `lint`, `fast`, `full`, `docs`, `gnn`, and `measure` arms; CI runs the same arms instead of its own copies of the commands, the GNN runtime is provisioned from `specs/gnn-pin.json` by the `gnn` arm, and measured wall times live in the generated [`docs/_generated/gate.md`](docs/_generated/gate.md). — completed in `f760189` (#12); the per-arm failure propagation followed in `5fef340` (#13). `./run.sh docs` passes on 2026-11-12 (`docs: checked 37 markdown files` · `docs: clean` · `gate: docs/_generated/gate.md matches its receipt`).
 
 ## Open / deferred
 
-- [x] ✓ L2 — Adopt Generalized Notation Notation: declare the coin-flip model in `specs/coin_flip.gnn.md`, read it from `src/spec_reader.jl`, validate it with the pinned parser (`scripts/validate_gnn_spec.py`, `specs/gnn-pin.json`), and record the contract in `docs/gnn.md`. — completed in `dbfd747` (merged as #2, `7452645`); the pin then moved to the canonical `gnn-importer-pin/v1` schema in `e55a236` (#10) with the pointer documented in `6326ffe` (#11).
+- [x] ✓ L2 — Adopt Generalized Notation Notation: declare the coin-flip model in `specs/coin_flip.gnn.md`, read it from `src/spec_reader.jl`, validate it with the pinned parser (`scripts/validate_gnn_spec.py`, `specs/gnn-pin.json`), and record the contract in `docs/reference/gnn.md`. — completed in `dbfd747` (merged as #2, `7452645`); the pin then moved to the canonical `gnn-importer-pin/v1` schema in `e55a236` (#10) with the pointer documented in `6326ffe` (#11).
 - [x] ✓ L3 — Add a test suite (`test/runtests.jl`) and CI (`.github/workflows/ci.yml`) covering the declared model, the conjugate posterior, and the pinned GNN conformance job. — completed in `dbfd747` (merged as #2, `7452645`); `test/test_gnn_pin.py` was removed with the cutover in `2d69bf6` (#14), so `test/runtests.jl` is the checked contract.
 - [x] ✓ L4 — Bring the dependency bounds to the current families (RxInfer 6, ReactiveMP 7, StatsFuns 2, julia 1.10 long-term support floor) and re-verify the recorded example output. — completed in `dbfd747`; the current `Project.toml` carries `RxInfer = "6"`, `ReactiveMP = "7"`, `StatsFuns = "2"`, `julia = "1.10"`.
 - [x] ✓ L6 — Complete the GNN–FEP cutover: advance `specs/gnn-pin.json` from `v5.0.3` (`8f293d9ba`) to `v5.1.0` (`75c834bd8`), delete the local pin reader and its pin-shape tests, and run the estate's shared `gnn.importers` reader from the pinned runtime before the model-conformance step. — completed in `2d69bf6` (#14). `specs/gnn-pin.json` records tag `v5.1.0` at `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` with the `src/gnn/importers.py` digest, `test/test_gnn_pin.py` is gone, and `./run.sh gnn` runs both steps in that one pinned environment. The order this item originally described — the reader before `scripts/validate_gnn_spec.py` — was a defect: the reader imports the pinned parser and validates the document with it, so the digest verification has to run first, and both steps now run with `-P` so the package verified is the package parsed.
@@ -48,7 +48,7 @@ Severity definitions:
 
 - [x] R1 — Force the full Julia test arm despite an inherited `fast` setting. Verified with the actual Julia package suite and example, not only dispatcher fixtures.
 - [x] R2 — Propagate provisioning failures, invalidate stale markers before mutation, reuse a matching cache and publish success atomically. Offline regression cases cover failure transitions and dispatch; they do not qualify a GNN installation.
-- [ ] R3 — Pre-import caller cutover at the unchanged v5.1.0 pin is implemented and governed local real-source/process admission plus affected dispatch regressions pass. All callers use the independently checked producer and complete manifest through exit revalidation. Installed distribution/PEP 610, full tag/Julia GNN-arm acceptance and hosted resource delivery remain separate obligations; explicit-source evidence does not close them. Preserve historical L6/L7 receipts and see `docs/gnn.md`.
+- [ ] R3 — Pre-import caller cutover at the unchanged v5.1.0 pin is implemented and governed local real-source/process admission plus affected dispatch regressions pass. All callers use the independently checked producer and complete manifest through exit revalidation. Installed distribution/PEP 610, full tag/Julia GNN-arm acceptance and hosted resource delivery remain separate obligations; explicit-source evidence does not close them. Preserve historical L6/L7 receipts and see `docs/reference/gnn.md`.
 - [x] R4 — Replace deprecated array-quantile calls with upstream-recommended scalar mapping. The actual full Julia suite and example pass with an inherited `fast` setting; the scientific model, dependency bounds and historical recorded output remain unchanged.
 
 ## Canonical sidecar regeneration — 2026-11-16
