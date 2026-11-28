@@ -1,7 +1,7 @@
 """Validate the committed GNN model with an independently admitted parser.
 
 The producer-owned standalone bootstrap reads the existing pin without importing
-gnn. Its checked bytes and independently frozen complete v5.1.0 source manifest
+gnn. Its checked bytes and independently frozen complete v5.2.0 source manifest
 are selected with --gnn-bootstrap/GNN_BOOTSTRAP and
 --gnn-source-manifest/GNN_SOURCE_MANIFEST. Every parser/verdict import and call
 runs in a fresh selected-runtime subprocess inside qualified_source, including
@@ -51,8 +51,8 @@ LANGUAGE_VERSION_MISMATCH = "language-version-mismatch"
 
 #: ``-P`` keeps the working directory (``-c``) and the script directory off
 #: ``sys.path``, so every process that imports the pinned package resolves it
-#: from ``PYTHONPATH`` and site-packages. The pinned distribution declares
-#: ``requires-python >=3.11``, the version that added the flag.
+#: from ``PYTHONPATH`` and site-packages. The pinned distribution requires
+#: Python 3.12 or later, including support for this flag.
 SAFE_PATH = "-P"
 
 # Expectations of the pinned document. These are the declarations the Julia
