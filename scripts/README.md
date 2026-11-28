@@ -2,7 +2,7 @@
 
 Gate arms and the GNN validation. Every script here is called by
 [`../run.sh`](../run.sh); the arms and their environments are documented in
-[`../docs/gate.md`](../docs/gate.md).
+[`../docs/guides/gate.md`](../docs/guides/gate.md).
 
 - [`lint.py`](lint.py) — the `lint` arm. Parses every tracked `.jl` file (a
   `:incomplete` or `:error` node fails), compiles every `.py` file, loads every

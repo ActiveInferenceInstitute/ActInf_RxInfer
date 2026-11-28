@@ -6,13 +6,13 @@ the documentation rules are in [`AGENTS.md`](AGENTS.md).
 
 ## Guides
 
-- [`getting_started.md`](getting_started.md) — prerequisites, activating the
+- [`getting_started.md`](guides/getting_started.md) — prerequisites, activating the
   project, running the example, and running the gates.
-- [`gnn.md`](gnn.md) — the `specs/coin_flip.gnn.md` model declaration, the pin
+- [`gnn.md`](reference/gnn.md) — the `specs/coin_flip.gnn.md` model declaration, the pin
   record, and the conformance check.
-- [`gate.md`](gate.md) — the `./run.sh` arms, their environments, and the CI
+- [`gate.md`](guides/gate.md) — the `./run.sh` arms, their environments, and the CI
   mapping.
-- [`resources.md`](resources.md) — upstream RxInfer and Active Inference links.
+- [`resources.md`](reference/resources.md) — upstream RxInfer and Active Inference links.
 
 ## Generated records
 
@@ -32,3 +32,13 @@ are never edited by hand.
 - [Open and completed review items](../TO-DO.md)
 - [Documentation review log](../REVIEW_LOG_2026-08-02.md)
 - [CI workflow and its job names](../.github/WORKFLOWS.md)
+
+## Manuscript
+
+- [Manuscript source and rendering](manuscript/README.md)
+- [Abstract](manuscript/00_abstract.md)
+- [Model and analytic prediction](manuscript/01_model.md)
+- [Executable example and evidence](manuscript/02_evidence.md)
+- [Interpretation and replay limits](manuscript/03_scope.md)
+- [References](manuscript/99_references.md)
+- [PDF preamble](manuscript/preamble.md)

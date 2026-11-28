@@ -146,7 +146,7 @@ def render(receipt: dict[str, object]) -> str:
         f" `{host['uv'] or 'unavailable'}`.",
         "",
         "One run per arm, wall time from process start to exit. The arms are",
-        "described in [the gate guide](../gate.md).",
+        "described in [the gate guide](../guides/gate.md).",
         "",
         "| Arm | Command | Wall time | Result | Notes |",
         "| --- | --- | --- | --- | --- |",
