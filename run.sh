@@ -18,7 +18,7 @@
 #   GNN_RUNTIME_PYTHON     interpreter with the pinned GNN distribution installed
 #   GNN_TAG_STORE          Git store with the pinned tag fetched for offline use
 #   GNN_BOOTSTRAP          independently reviewed, SHA-256-bound bootstrap file
-#   GNN_SOURCE_MANIFEST    frozen complete v5.1.0 package manifest
+#   GNN_SOURCE_MANIFEST    frozen complete package manifest for the pin
 #   GNN_ORIGIN_MODE        installed (default), or explicit source admission
 #   GNN_PACKAGE_ROOT       selected gnn directory; required in source mode
 #   ACTINF_GATE_DIR        where `gnn` provisions a runtime (default: .gate)

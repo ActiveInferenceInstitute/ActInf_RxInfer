@@ -14,7 +14,7 @@ declarations.
   sufficient statistic `k = sum(y)`, and the closed-form conjugate posterior
   `theta | y ~ Beta(a + k, b + n - k)`.
 * `specs/gnn-pin.json` — the pin record (`gnn-importer-pin/v1`): upstream
-  repository, tag `v5.1.0`, commit `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`,
+  repository, tag `v5.2.0`, commit `4a7cccce6d4d7cb483f00323ec5cdd79300f3464`,
   language version, and SHA-256 digests of the parser files that validate the
   document, including the shared reader `src/gnn/importers.py`.
 * `.github/GNN.md` — the pointer that records what the conformance job parses
@@ -63,7 +63,7 @@ GNN_ORIGIN_MODE=source GNN_PACKAGE_ROOT=/path/to/gnn \
 
 Use `./run.sh gnn`; the arm commands have no second implementation here.
 First, the validator asks the independently checked standalone producer to
-normalize the unchanged pin, then runs the self-guarding parser probe in the
+normalize the pin, then runs the self-guarding parser probe in the
 selected runtime. Parsing, semantic validation, orientation and consistency
 calls stay inside `qualified_source`; JSON is published only after exit
 revalidation. The parent compares data with the unchanged model expectations
@@ -73,8 +73,9 @@ arm runs regressions with the same selected runtime.
 
 All launches require reviewed `GNN_BOOTSTRAP` and independently frozen complete
 `GNN_SOURCE_MANIFEST` inputs. Their SHA-256 identities are fixed in
-`scripts/gnn_source.py`; callers cannot bless target-derived manifests. The
-unchanged v5.1.0 pin and every recorded parser digest remain required. Installed
+`scripts/gnn_source.py`. The workflow checks the published bootstrap and source
+manifest before passing them to the gate. The v5.2.0 pin and every recorded
+parser digest remain required. Installed
 mode also requires genuine matching Git PEP 610 and distribution/module
 ownership; absent provenance refuses rather than permitting unresolved evidence.
 Explicit source mode requires `GNN_ORIGIN_MODE=source`, an explicitly selected
@@ -154,7 +155,7 @@ This repository's pin moved from `v5.0.3`
 reader and could not import it; `v5.1.0` contains `src/gnn/importers.py`, so
 the cutover happened in the same change that advanced the pin:
 
-- The unchanged v5.1.0 pin and parser digests remain required. The independently
+- The current pin and parser digests remain required. The independently
   checked standalone producer owns pin normalization and shared checking; no
   consumer pin parser was restored.
 - The validator retains member-specific model/reader comparisons and consumes
@@ -171,10 +172,10 @@ the cutover happened in the same change that advanced the pin:
 ## Bootstrap admission boundary
 
 The adapter checks bootstrap SHA-256
-`f638d4c01fe7de31e43d793e59bf382d0c3d1a82f365c59238334a2b40adfb37`
+`e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`
 and executes those same bytes under a non-GNN identity. It binds complete
-v5.1.0 manifest SHA-256
-`43b33c0b2b40386afa3f306fec4cc13bc1fd7c3b570fbf11d5008bad5c8e6b51`
+v5.2.0 manifest SHA-256
+`74fe9edcefe7ef4c6fcdd56934bbcf5230bfef7eeab747836a0a016e64a8659b`
 before target imports. The producer guards real parser/checker work and
 revalidates package content, module ownership and origin at exit; the adapter
 also rechecks the independent resources.
