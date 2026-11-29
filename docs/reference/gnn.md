@@ -14,7 +14,7 @@ declarations.
   sufficient statistic `k = sum(y)`, and the closed-form conjugate posterior
   `theta | y ~ Beta(a + k, b + n - k)`.
 * `specs/gnn-pin.json` — the pin record (`gnn-importer-pin/v1`): upstream
-  repository, tag `v5.2.0`, commit `4a7cccce6d4d7cb483f00323ec5cdd79300f3464`,
+  repository, tag `v5.2.1`, commit `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`,
   language version, and SHA-256 digests of the parser files that validate the
   document, including the shared reader `src/gnn/importers.py`.
 * `.github/GNN.md` — the pointer that records what the conformance job parses
@@ -74,7 +74,7 @@ arm runs regressions with the same selected runtime.
 All launches require reviewed `GNN_BOOTSTRAP` and independently frozen complete
 `GNN_SOURCE_MANIFEST` inputs. Their SHA-256 identities are fixed in
 `scripts/gnn_source.py`. The workflow checks the published bootstrap and source
-manifest before passing them to the gate. The v5.2.0 pin and every recorded
+manifest before passing them to the gate. The v5.2.1 pin and every recorded
 parser digest remain required. Installed
 mode also requires genuine matching Git PEP 610 and distribution/module
 ownership; absent provenance refuses rather than permitting unresolved evidence.
@@ -174,8 +174,8 @@ the cutover happened in the same change that advanced the pin:
 The adapter checks bootstrap SHA-256
 `e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`
 and executes those same bytes under a non-GNN identity. It binds complete
-v5.2.0 manifest SHA-256
-`74fe9edcefe7ef4c6fcdd56934bbcf5230bfef7eeab747836a0a016e64a8659b`
+v5.2.1 manifest SHA-256
+`bbe4899b6c89b89bdb1f2be13c1200cca896c3dec3daaeff908709996f52ff9a`
 before target imports. The producer guards real parser/checker work and
 revalidates package content, module ownership and origin at exit; the adapter
 also rechecks the independent resources.
