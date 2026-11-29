@@ -82,7 +82,7 @@ and then `fast`.
 The `full` arm overrides an inherited `ACTINF_RXINFER_TEST_ARM=fast`, so it
 cannot silently omit message-passing testsets.
 
-Validate the committed document with the pinned upstream parser:
+Validate the committed document with the pinned GNN v5.3.0 parser:
 
 ```sh
 ./run.sh gnn
