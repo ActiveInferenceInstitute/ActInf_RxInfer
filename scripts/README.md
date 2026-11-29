@@ -17,7 +17,7 @@ Gate arms and the GNN validation. Every script here is called by
   renders `docs/_generated/gate.md` from it, and with `--check` fails when the
   committed table disagrees with the receipt.
 - [`gnn_source.py`](gnn_source.py) — binds the independently reviewed bootstrap
-  and complete v5.2.0 manifest. It executes the same checked bytes as a non-GNN
+  and complete v5.2.1 manifest. It executes the same checked bytes as a non-GNN
   module and delegates pin normalization, source/origin admission and checking
   to the producer; it is not a second validator.
 - [`validate_gnn_spec.py`](validate_gnn_spec.py) — orchestrates checked pin and

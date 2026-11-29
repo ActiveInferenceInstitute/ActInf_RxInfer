@@ -5,12 +5,12 @@
 executes, so the command exists in one place: `run.sh`.
 
 The arm reads `specs/gnn-pin.json` (`gnn-importer-pin/v1`), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
-(`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`), language version GNN v1.1,
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.1`
+(`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`), language version GNN v1.1,
 with SHA-256 digests for the parser files under `src/gnn/`, including the shared
 reader `src/gnn/importers.py`.
 
-The job provisions Python, uv, Julia and the [v5.2.0 release assets](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.2.0).
+The job provisions Python, uv, Julia and the [v5.2.1 release assets](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.2.1).
 It verifies both file digests before passing `GNN_BOOTSTRAP` and
 `GNN_SOURCE_MANIFEST` to the single `./run.sh gnn` gate.
 
