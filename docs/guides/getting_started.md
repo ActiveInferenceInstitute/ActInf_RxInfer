@@ -59,6 +59,16 @@ Conjugate std:    0.01951703487781785
 
 The inferred posterior equals the closed-form conjugate posterior `Beta(a + k, b + n - k)` for these observations; the test suite asserts that equality.
 
+Before the run, read `prior_a`, `prior_b` and `n_observations` in the
+[model specification](../../specs/coin_flip.gnn.md). Take the number of
+successes `k` from your own output. Compute the posterior mean
+`(prior_a + k) / (prior_a + prior_b + n_observations)` and compare it with
+both reported means. The sample count and random seed must be exact integers.
+A fractional count or seed is rejected before simulation.
+
+The [introductory RxInfer notebook](https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations/blob/0b58941be82b674f9805ec2d1c650dac2f205193/RxInfer.jl/00_intro.ipynb)
+shows how the prior and likelihood messages produce the same update.
+
 Run the tests:
 
 ```sh

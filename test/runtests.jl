@@ -50,6 +50,36 @@ end
         @test_throws ArgumentError spec_parameters(path)
     end
 
+    @testset "scalar declarations preserve the native numeric contract" begin
+        source = read(SPEC_PATH, String)
+        function with_scalar(check, key, literal)
+            pattern = Regex("(?m)^" * key * "=\\{\\([^)]*\\)\\}")
+            changed = replace(source, pattern => "$key={($literal)}")
+            @assert changed != source
+            mktemp() do path, io
+                write(io, changed)
+                close(io)
+                check(path)
+            end
+        end
+        for (key, field) in (("n_observations", :n_observations), ("seed", :seed))
+            for (literal, expected) in (("16.0", 16), ("5e2", 500), (string(typemax(Int)), typemax(Int)))
+                with_scalar(key, literal) do path
+                    @test getproperty(spec_parameters(path), field) == expected
+                end
+            end
+            for literal in ("16.5", "2.00000000000000000000001", "1e-1000000000000", "1e100", "NaN")
+                with_scalar(key, literal) do path
+                    @test_throws ArgumentError spec_parameters(path)
+                end
+            end
+        end
+        with_scalar("theta_true", "Inf") do path
+            @test_throws ArgumentError spec_scalar(path, "theta_true")
+            @test_throws ArgumentError spec_parameters(path)
+        end
+    end
+
     @testset "declared data generation is reproducible" begin
         Random.seed!(PARAMETERS.seed)
         y = coin_data(PARAMETERS.theta_true, PARAMETERS.n_observations)
