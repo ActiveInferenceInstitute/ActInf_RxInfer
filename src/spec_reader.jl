@@ -23,9 +23,6 @@ end
 """Absolute path of the committed GNN document."""
 const SPEC_PATH = joinpath(dirname(@__DIR__), "specs", "coin_flip.gnn.md")
 
-"""Declarations of the `InitialParameterization` section read by this reader."""
-const SPEC_SCALAR_KEYS = ("a", "b", "theta_true", "n_observations", "seed")
-
 """
     spec_section(path, name) -> String
 
@@ -44,23 +41,45 @@ function spec_section(path::AbstractString, name::AbstractString)::String
     return String(SubString(body, 1, first(following) - 1))
 end
 
-"""
-    spec_scalar(path, key) -> Float64
-
-Return the number declared for `key` in the `InitialParameterization` section.
-"""
-function spec_scalar(path::AbstractString, key::AbstractString)::Float64
+function _spec_scalar_literal(path::AbstractString, key::AbstractString)
     section = spec_section(path, "InitialParameterization")
     pattern = Regex("(?m)^[ \\t]*" * key * "[ \\t]*=[ \\t]*\\{[ \\t]*\\(([^)]*)\\)[ \\t]*\\}")
     found = match(pattern, section)
     found === nothing && throw(
         ArgumentError("scalar '$key' is not declared in InitialParameterization of $path")
     )
-    value = tryparse(Float64, strip(found.captures[1]))
-    value === nothing && throw(
-        ArgumentError("declared value for '$key' in $path is not a number: $(found.captures[1])")
+    return strip(found.captures[1])
+end
+
+"""
+    spec_scalar(path, key) -> Float64
+
+Return the finite number declared for `key` in the `InitialParameterization` section.
+"""
+function spec_scalar(path::AbstractString, key::AbstractString)::Float64
+    literal = _spec_scalar_literal(path, key)
+    value = tryparse(Float64, literal)
+    (value === nothing || !isfinite(value)) && throw(
+        ArgumentError("declared value for '$key' in $path is not a finite number: $literal")
     )
     return value
+end
+
+function _spec_integer(path::AbstractString, key::AbstractString)::Int
+    literal = _spec_scalar_literal(path, key)
+    # Retain the digits in decimal and exponent forms before testing integrality.
+    # Rounding away from zero also keeps a tiny nonzero literal from becoming zero.
+    value = try
+        BigFloat(literal, RoundFromZero; precision = 4 * ncodeunits(literal) + 64)
+    catch error
+        error isa ArgumentError || rethrow()
+        nothing
+    end
+    if value === nothing || !isfinite(value) || !isinteger(value) ||
+            !(typemin(Int) <= value <= typemax(Int))
+        throw(ArgumentError("declared value for '$key' in $path is not an exact Int: $literal"))
+    end
+    return Int(value)
 end
 
 """
@@ -78,13 +97,12 @@ end
 Read the coin-flip model parameters declared by the GNN document.
 """
 function spec_parameters(path::AbstractString = SPEC_PATH)::GNNSpecParameters
-    values = Dict(key => spec_scalar(path, key) for key in SPEC_SCALAR_KEYS)
     return GNNSpecParameters(
-        values["a"],
-        values["b"],
-        values["theta_true"],
-        Int(round(values["n_observations"])),
-        Int(round(values["seed"])),
+        spec_scalar(path, "a"),
+        spec_scalar(path, "b"),
+        spec_scalar(path, "theta_true"),
+        _spec_integer(path, "n_observations"),
+        _spec_integer(path, "seed"),
     )
 end
 
