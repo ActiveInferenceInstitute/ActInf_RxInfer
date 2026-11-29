@@ -27,7 +27,7 @@ VALIDATOR = ROOT / "scripts" / "validate_gnn_spec.py"
 PIN = ROOT / "specs" / "gnn-pin.json"
 SPEC = ROOT / "specs" / "coin_flip.gnn.md"
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
-MANIFEST_SHA256 = "bbe4899b6c89b89bdb1f2be13c1200cca896c3dec3daaeff908709996f52ff9a"
+MANIFEST_SHA256 = "d988e5828d013dcb29b38abacca62e3a15228d4fcb259fda92d82db4b0e34f37"
 
 
 class GNNAdmissionTests(unittest.TestCase):
