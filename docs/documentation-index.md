@@ -6,12 +6,19 @@ the documentation rules are in [`AGENTS.md`](AGENTS.md).
 
 ## Guides
 
+- [Guides overview](guides/README.md)
 - [`getting_started.md`](guides/getting_started.md) — prerequisites, activating the
   project, running the example, and running the gates.
-- [`gnn.md`](reference/gnn.md) — the `specs/coin_flip.gnn.md` model declaration, the pin
-  record, and the conformance check.
 - [`gate.md`](guides/gate.md) — the `./run.sh` arms, their environments, and the CI
   mapping.
+- [`gnn_conformance.md`](guides/gnn_conformance.md) — runtime selection, verified
+  release files, and reading the gate result.
+
+## Reference
+
+- [Reference overview](reference/README.md)
+- [`gnn.md`](reference/gnn.md) — the `specs/coin_flip.gnn.md` model declaration,
+  Julia reader, and receipt checks.
 - [`resources.md`](reference/resources.md) — upstream RxInfer and Active Inference links.
 
 ## Generated records
