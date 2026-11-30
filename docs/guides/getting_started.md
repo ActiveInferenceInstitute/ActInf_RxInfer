@@ -2,11 +2,12 @@
 
 ## Prerequisites
 
-- [Julia 1.10 or later](https://julialang.org/downloads/) (1.10 is the current long-term support release)
+- [Julia 1.10 or later](https://julialang.org/downloads/)
 - Git
-- Python 3.12 or later for the pinned GNN runtime
 
 The Julia version requirement is declared in [`Project.toml`](../../Project.toml).
+The separate [GNN conformance guide](gnn_conformance.md#prepare-the-shared-inputs)
+lists the parser runtime requirements.
 
 ## Activate and instantiate
 
@@ -76,28 +77,10 @@ Run the tests:
 ./run.sh full        # every testset, through Pkg.test()
 ```
 
-`../run.sh` is the gate entry point; it runs the commands CI runs, and
-[`gate.md`](gate.md) lists every arm. `../run.sh` with no argument runs `lint`
-and then `fast`.
-The `full` arm overrides an inherited `ACTINF_RXINFER_TEST_ARM=fast`, so it
-cannot silently omit message-passing testsets.
-
-Validate the committed document with the pinned GNN v5.3.0 parser:
-
-```sh
-./run.sh gnn
-```
-
-The arm runs model conformance, the standalone reviewed producer checker and
-regressions in that order. Supply the separately verified release resources
-through `GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST`. Installed mode uses `GNN_RUNTIME_PYTHON`
-or canonical-repository `uv` provisioning. Local-checkout provisioning through
-`GNN_ROOT` is rejected before cache mutation because it cannot prove that origin.
-`GNN_ORIGIN_MODE=source` instead requires an explicit runtime and
-`GNN_PACKAGE_ROOT`. Both modes guard all GNN imports and verdict calls through
-exit revalidation. Missing resources or unavailable admission exit `2`, never
-pass. Installed-origin failure does not enable source mode. See
-[`gnn.md`](../reference/gnn.md) and [`gate.md`](gate.md) for resource identities and proof limits.
+From the repository root, `./run.sh` runs `lint` and then `fast`. The
+[gate overview](gate.md) lists every arm. Follow the
+[GNN conformance guide](gnn_conformance.md) to validate the committed document
+with the pinned parser as a separate check.
 
 For upstream usage documentation and runnable examples, see [RxInfer documentation](https://docs.rxinfer.com/) and [RxInfer examples](https://examples.rxinfer.com/).
 
