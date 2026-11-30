@@ -14,7 +14,7 @@ declarations.
   sufficient statistic `k = sum(y)`, and the closed-form conjugate posterior
   `theta | y ~ Beta(a + k, b + n - k)`.
 * `specs/gnn-pin.json` — the pin record (`gnn-importer-pin/v1`): upstream
-  repository, tag `v5.3.0`, commit `8db7dab691a9707854f7aa9622b3e2c269383332`,
+  repository, tag `v5.4.0`, commit `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`,
   language version, and SHA-256 digests of the parser files that validate the
   document, including the shared reader `src/gnn/importers.py`.
 * `.github/GNN.md` — the pointer that records what the conformance job parses
