@@ -99,6 +99,7 @@ The project declares [RxInfer.jl](https://github.com/ReactiveBayes/RxInfer.jl) 6
 - [RxInfer.jl repository](https://github.com/ReactiveBayes/RxInfer.jl)
 - [Active Inference Institute](https://www.activeinference.org/)
 - [Documentation and resources in this repository](docs/index.md)
+- [Manuscript source and rendering](docs/manuscript/README.md)
 
 ## Contributing
 

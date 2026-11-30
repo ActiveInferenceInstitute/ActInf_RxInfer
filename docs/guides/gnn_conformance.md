@@ -31,9 +31,11 @@ The installed package must match the pin's canonical Git repository, exact
 revision and full manifest. The bootstrap checks both the PEP 610 installation
 record and ownership of the selected `gnn` module. If you leave
 `GNN_RUNTIME_PYTHON` unset, `uv` provisions that canonical Git dependency in
-the gate cache, which defaults to `.gate/`. Use a separate `ACTINF_GATE_DIR`
-to provision a fresh cache. The gate refuses `GNN_ROOT` checkout provisioning
-and an installed-origin failure ends the installed-mode run.
+the gate cache, which defaults to `.gate/`. Fresh provisioning requires the
+[uv version pinned in `uv.toml`](../../uv.toml). Check it with `uv --version`.
+Use a separate `ACTINF_GATE_DIR` to provision a fresh cache. The gate refuses
+`GNN_ROOT` checkout provisioning and an installed-origin failure ends the
+installed-mode run.
 
 ## Check an explicit source checkout
 
