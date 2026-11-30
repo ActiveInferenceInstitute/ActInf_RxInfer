@@ -11,7 +11,9 @@ This repository is a small public Julia project environment for Active Inference
 - The runnable example is `examples/coin_flip.jl`; the test suite is `test/runtests.jl`; the gate entry point is `run.sh`; CI is `.github/workflows/ci.yml` and runs `run.sh` arms.
 - The GNN v5.3.0 revision is recorded in [`specs/gnn-pin.json`](specs/gnn-pin.json). The independently checked standalone producer normalizes the pin and checks the pin, pointer, and document. `scripts/gnn_source.py` freezes the bootstrap and complete matching-manifest digests. The workflow verifies its copies of both release assets before handing them to `run.sh`. Target imports and verdict calls require the producer's qualified lifetime. `run.sh` is the sole arm authority.
 - The public license is [MIT](LICENSE).
-- Documentation starts at [`docs/index.md`](docs/index.md).
+- Documentation starts at [`docs/index.md`](docs/index.md). The
+  [manuscript guide](docs/manuscript/README.md) identifies the source and
+  explains how to render the paper.
 - Review scope and deferred work are tracked in [`TO-DO.md`](TO-DO.md).
 
 ## Change conventions
