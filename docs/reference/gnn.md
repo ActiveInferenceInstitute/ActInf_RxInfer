@@ -32,10 +32,11 @@ the recorded example output together.
 ## Julia API
 
 ```julia
-using ActInf_RxInfer
+using ActInf_RxInfer, Random
 
 parameters = spec_parameters(SPEC_PATH)          # declared a, b, theta_true, n, seed
-y = coin_data(parameters.theta_true, parameters.n_observations; rng = rng)
+Random.seed!(parameters.seed)
+y = coin_data(parameters.theta_true, parameters.n_observations)
 posterior = coin_posterior(y; a = parameters.prior_a, b = parameters.prior_b)
 reference = analytic_posterior(y; a = parameters.prior_a, b = parameters.prior_b)
 spec_model_name(SPEC_PATH)                        # "ActInf_RxInfer Beta-Bernoulli Coin Flip"
@@ -49,71 +50,16 @@ parser's view of the same document.
 
 ## Commands
 
-```bash
-# The gate arm: resolves a runtime, checks the pin and the document
-./run.sh gnn
-
-# Installed pinned runtime
-GNN_RUNTIME_PYTHON=/path/to/venv/bin/python ./run.sh gnn
-
-# Explicit source admission (not installed-origin qualification)
-GNN_ORIGIN_MODE=source GNN_PACKAGE_ROOT=/path/to/gnn \
-    GNN_RUNTIME_PYTHON=/path/to/venv/bin/python ./run.sh gnn
-```
-
-Use `./run.sh gnn`; the arm commands have no second implementation here.
-First, the validator asks the independently checked standalone producer to
-normalize the pin, then runs the self-guarding parser probe in the
-selected runtime. Parsing, semantic validation, orientation and consistency
-calls stay inside `qualified_source`; JSON is published only after exit
-revalidation. The parent compares data with the unchanged model expectations
-and the Julia reader. Second, the producer's shared `check_importer` validates
-the pin, pointer and specifications under its own guarded lifetime. Last, the
-arm runs regressions with the same selected runtime.
-
-All launches require reviewed `GNN_BOOTSTRAP` and independently frozen complete
-`GNN_SOURCE_MANIFEST` inputs. Their SHA-256 identities are fixed in
-`scripts/gnn_source.py`. The workflow checks the published bootstrap and source
-manifest before passing them to the gate. The v5.3.0 pin and every recorded
-parser digest remain required. Installed
-mode also requires genuine matching Git PEP 610 and distribution/module
-ownership; absent provenance refuses rather than permitting unresolved evidence.
-Explicit source mode requires `GNN_ORIGIN_MODE=source`, an explicitly selected
-runtime and `GNN_PACKAGE_ROOT`, and reports `explicit-source` without installed
-VCS qualification.
-
-`GNN_RUNTIME_PYTHON` selects the target interpreter; `--gnn-runtime` overrides
-its environment default for direct validator use. Installed mode alone retains
-the optional `uv` provisioning path from the canonical pinned repository.
-Local-checkout provisioning through `GNN_ROOT` is rejected before cache access
-or mutation: its genuine local Git PEP 610 URL cannot establish canonical
-repository provenance. A previously local-provisioned cache is not relabelled;
-select a fresh `ACTINF_GATE_DIR` for canonical provisioning, or an explicitly
-qualified existing runtime. Missing runtimes and failed installed admission
-never fall back to a checkout. `-P` excludes implicit cwd/script candidates;
-source mode deliberately binds its named package root.
-
-The gate uses a live tag check or an explicitly prepared `GNN_TAG_STORE` whose
-single upstream origin and peeled tag match the pin. A missing tag, incorrect
-origin or mismatched commit fails. Direct validator use without a tag option
-records `tag_binding.status=unresolvable-offline`, not upstream tag verification.
-See [`gate.md`](../guides/gate.md) for offline/cache rules and required launch inputs.
-
-Exit codes are `0` pass, `1` conformance failure, and `2` pinned runtime,
-requested Julia reader, or requested remote tag resolution unavailable — an unavailable run is reported as not run,
-never as a pass.
+See the [GNN conformance guide](../guides/gnn_conformance.md) for the gate
+command, its runtime inputs, and the offline tag-store procedure. For a direct
+validator call, `--gnn-runtime` overrides `GNN_RUNTIME_PYTHON`. A direct call
+without a tag option records `tag_binding.status=unresolvable-offline`.
 
 ## In CI
 
-The check is the `gnn-conformance` job, displayed as `gnn conformance (pinned)`,
-in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml). The job installs
-Python 3.12 and `uv` through
-`ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`
-(pinned by commit), sets up Julia, and runs `./run.sh gnn`. The launch must
-separately supply both reviewed resource files; local source-mode acceptance
-does not establish hosted delivery. Missing resources or runtime fail, not skip.
-What the job parses, and what it deliberately does not scan, is recorded in
-[`.github/GNN.md`](../../.github/GNN.md).
+The [CI mapping](../guides/gate.md#ci-mapping) locates the configured
+`gnn-conformance` job. [The repository pointer](../../.github/GNN.md) describes
+the exact specification and scope the job checks.
 
 ## What the validation checks
 
@@ -171,21 +117,14 @@ the cutover happened in the same change that advanced the pin:
 
 ## Bootstrap admission boundary
 
-The adapter checks bootstrap SHA-256
-`e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`
-and executes those same bytes under a non-GNN identity. It binds complete
-v5.3.0 manifest SHA-256
-`d988e5828d013dcb29b38abacca62e3a15228d4fcb259fda92d82db4b0e34f37`
-before target imports. The producer guards real parser/checker work and
-revalidates package content, module ownership and origin at exit; the adapter
-also rechecks the independent resources.
-
-Governed local real-source/process regressions exercise this boundary and the
-unchanged model comparisons in explicit source mode. Installed distribution
-provenance, full tag/Julia GNN-arm execution and hosted delivery remain separate
-qualification obligations. Neither source admission nor historical receipts
-attest new scientific results, dependency trust, publisher safety or hostile
-filesystem isolation. Do not change the model or pin merely to obtain a pass.
+The [adapter](../../scripts/gnn_source.py) executes the checked bootstrap bytes
+under a non-GNN module identity and binds the complete manifest before importing
+the parser. The model probe and shared importer each guard their imports and
+verdict calls. The bootstrap revalidates content, origin and module ownership at
+exit, and the adapter rechecks its independent inputs before publishing the
+result. The receipt covers parser admission and conformance for the selected
+runtime. The [Julia example](../guides/getting_started.md#what-is-available-now)
+exercises the scientific calculation.
 
 ## Scope
 

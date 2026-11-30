@@ -5,9 +5,15 @@ specification, the verification gate, and the records the gate produces.
 
 ## Guides
 
+- [Guides overview](guides/README.md)
 - [Getting started](guides/getting_started.md) — install Julia, activate the project, instantiate dependencies, run the example and tests, and inspect the environment.
 - [Gate](guides/gate.md) — the `./run.sh` arms (`lint`, `fast`, `full`, `docs`, `gnn`, `measure`), their environments, and the CI mapping.
-- [Generalized Notation Notation](reference/gnn.md) — the `specs/coin_flip.gnn.md` model declaration, the pinned parser record, and the validation commands.
+- [GNN conformance](guides/gnn_conformance.md) — prepare the verified release files, select a runtime, and read the receipt.
+
+## Reference
+
+- [Reference overview](reference/README.md)
+- [Generalized Notation Notation](reference/gnn.md) — the `specs/coin_flip.gnn.md` declaration, Julia reader, and conformance checks.
 - [Resources](reference/resources.md) — links to the upstream RxInfer ecosystem and Active Inference references used by this repository.
 
 ## Generated records

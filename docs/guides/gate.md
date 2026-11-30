@@ -1,9 +1,8 @@
 # Gate
 
-`../run.sh` is the only gate entry point. Each arm runs one command, and the
-workflow `.github/workflows/ci.yml` runs the same script, so no command is
-written twice. The arms are independent: CI runs them in separate jobs, and a
-local run can execute one arm at a time.
+Run [`./run.sh`](../../run.sh) from the repository root. The
+[CI workflow](../../.github/workflows/ci.yml) calls the same arms. Run an
+individual arm to check only the surface you changed.
 
 ```sh
 ./run.sh            # default arm: lint, then fast
@@ -40,38 +39,10 @@ runs everything. Direct test-suite invocation accepts `fast` and `full`
 
 ## GNN arm environments
 
-Both GNN verdict steps use the same selected runtime and independently frozen
-`GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST` resources. The adapter checks the
-bootstrap SHA-256 and compiles those exact bytes as a non-GNN module before
-reading the pin or importing GNN. It binds the complete v5.3.0 manifest, not an
-inventory inferred from the runtime.
-
-Installed mode is the default: `GNN_RUNTIME_PYTHON` selects an existing
-distribution, or `uv` provisions the pin from its canonical repository. Local
-checkout provisioning through `GNN_ROOT` is rejected before cache access or
-mutation. The producer requires distribution/module ownership, exact Git PEP 610
-repository/commit and complete content; local Git URLs cannot satisfy that origin.
-`GNN_ORIGIN_MODE=source` requires an explicit runtime and `GNN_PACKAGE_ROOT`
-naming the deliberately selected `gnn` directory. Its receipt says
-`explicit-source`, not installed VCS qualification. Failed installed admission
-never falls back to source.
-
-The model probe and producer checker keep actual imports and verdict calls
-inside their qualified lifetime through exit revalidation. Missing resources
-or unavailable runtime/admission exit `2` and report not run. The
-`gnn-conformance` job downloads both reviewed assets, verifies their pinned
-SHA-256 digests, and passes them to the gate. For an offline launch, retain
-those verified files and pass their paths as `GNN_BOOTSTRAP` and
-`GNN_SOURCE_MANIFEST`. [GNN v5.3.0 release assets](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.3.0)
-
-The default gate checks the live upstream tag. For an offline run, prepare
-a Git store while online by fetching the exact tag from the repository in
-[the pin](../../specs/gnn-pin.json). Keep its `origin` set to that repository.
-Compare the fetched tag's peeled commit with the live upstream advertisement
-and the pin before the offline run. Pass its absolute path as
-`GNN_TAG_STORE=/path/to/prepared/store ./run.sh gnn` with the pinned runtime
-available. The receipt identifies the local store as its source. A missing
-tag, incorrect origin, or mismatched commit fails the gate.
+The [GNN conformance guide](gnn_conformance.md) covers the verified release
+files, installed and source modes, the offline tag store, and receipt exit
+codes. The `gnn-conformance` job downloads and verifies the same inputs before
+calling the gate.
 
 ## CI mapping
 
@@ -81,11 +52,11 @@ tag, incorrect origin, or mismatched commit fails the gate.
 | `static` | `static (lint, docs)` | `./run.sh lint`, then `./run.sh docs` |
 | `gnn-conformance` | `gnn conformance (pinned)` | `./run.sh gnn` with the pinned runtime and verified release assets |
 
-The `static` job uses the runner's `python3`; the `gnn` job installs Python and
-`uv` through
+The `static` job uses the runner's `python3`. The `gnn-conformance` job
+installs Python and `uv` through
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`,
-pinned by commit. GitHub Actions is billing-locked for this organization, so a
-local `./run.sh all` is the gate that decides a change.
+pinned by commit. Record local and hosted results with the revision and arm
+that actually ran.
 
 ## Failure propagation
 
