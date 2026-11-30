@@ -8,7 +8,9 @@
 - Measured numbers live in `_generated/gate.md`, which `./run.sh measure`
   writes. Never type a wall time, test count, or coverage number into prose;
   link the generated record.
-- Keep `getting_started.md` consistent with `Project.toml` and the root
-  `README.md`, `gnn.md` consistent with `specs/gnn-pin.json`, and `gate.md`
-  consistent with `run.sh` and `.github/workflows/ci.yml`.
+- Put runnable procedures in [guides/](guides/README.md) and model or API
+  descriptions in [reference/](reference/README.md). Keep the [GNN conformance
+  guide](guides/gnn_conformance.md) aligned with `run.sh`, the CI workflow, and
+  the pin. Update [the GNN reference](reference/gnn.md) when the model or Julia
+  reader changes.
 - Parent rules: [../AGENTS.md](../AGENTS.md).

@@ -85,7 +85,8 @@ Conjugate std:    0.01951703487781785
 
 The `fast` arm runs the suite without the two testsets that start RxInfer message passing. The `full` arm explicitly sets `ACTINF_RXINFER_TEST_ARM=full` before `Pkg.test()`, overriding an inherited `fast` setting. The suite reads the committed GNN document and checks the declared model, reader errors, reproducible data generation, and agreement between message passing and the conjugate posterior.
 
-The `gnn` arm requires independently reviewed `GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST` files. Installed mode uses `GNN_RUNTIME_PYTHON`, or provisions the unchanged pin from its canonical repository with `uv` when no runtime is selected. Local-checkout provisioning through `GNN_ROOT` is rejected before cache mutation because local Git provenance does not establish the canonical repository. Explicit source mode requires both `GNN_RUNTIME_PYTHON` and `GNN_PACKAGE_ROOT`. Model conformance precedes the producer checker and regressions. Actual imports and verdict calls stay inside source qualification through exit revalidation. Installed admission requires genuine matching Git provenance and complete content; failures never fall back to a checkout. Provisioning invalidates readiness before mutation and publishes success atomically. Source/import qualification is not scientific execution attestation; see [`docs/guides/gate.md`](docs/guides/gate.md).
+Follow the [GNN conformance guide](docs/guides/gnn_conformance.md) to obtain
+the verified release files, select a runtime, and read the gate result.
 
 ## Dependencies
 
