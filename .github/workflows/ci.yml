@@ -95,16 +95,16 @@ jobs:
 
       - name: Verify the reviewed GNN release resources
         env:
-          GNN_BOOTSTRAP_URL: https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e0ea668cb11c2d941675c24f2c91a91368258901/gnn_bootstrap.py
-          GNN_SOURCE_MANIFEST_URL: https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e0ea668cb11c2d941675c24f2c91a91368258901/v5.4.0-source-manifest.json
+          GNN_BOOTSTRAP_URL: https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py
+          GNN_SOURCE_MANIFEST_URL: https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json
           GNN_BOOTSTRAP_SHA256: e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2
-          GNN_SOURCE_MANIFEST_SHA256: aa843ab98c383d08788c7372bc5fc50131c32d2ba58964154ace656489eee193
+          GNN_SOURCE_MANIFEST_SHA256: 2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03
         run: |
           set -euo pipefail
-          resource_dir=$(mktemp -d "$RUNNER_TEMP/gnn-v5.4.0.XXXXXX")
+          resource_dir=$(mktemp -d "$RUNNER_TEMP/gnn-v6.0.0.XXXXXX")
           cd "$resource_dir"
           bootstrap=gnn_bootstrap.py
-          manifest=v5.4.0-source-manifest.json
+          manifest=v6.0.0-source-manifest.json
           curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \
             "$GNN_BOOTSTRAP_URL" --output "$bootstrap"
           curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \

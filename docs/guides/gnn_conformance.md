@@ -7,19 +7,19 @@ source checkout to verify the files from a named source tree.
 
 ## Prepare the shared inputs
 
-Download the [bootstrap script](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e0ea668cb11c2d941675c24f2c91a91368258901/gnn_bootstrap.py)
-and the [source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e0ea668cb11c2d941675c24f2c91a91368258901/v5.4.0-source-manifest.json)
+Download the [bootstrap script](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py)
+and the [source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json)
 from the distribution for the tag in [`specs/gnn-pin.json`](../../specs/gnn-pin.json).
 Verify each file against the independently recorded SHA-256 value in
 [`scripts/gnn_source.py`](../../scripts/gnn_source.py). The gate checks these
 digests again before it runs the bootstrap or imports the parser. Use absolute
 paths, a Python 3.12–3.14 parser runtime, and Julia. The gate looks for `julia`
 on `PATH` or uses `JULIA_BIN` when set.
-[Upstream release record](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.4.0)
+[Upstream release record](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0)
 
 ```sh
 export GNN_BOOTSTRAP=/path/to/verified/gnn_bootstrap.py
-export GNN_SOURCE_MANIFEST=/path/to/verified/v5.4.0-source-manifest.json
+export GNN_SOURCE_MANIFEST=/path/to/verified/v6.0.0-source-manifest.json
 ```
 
 ## Check an installed runtime

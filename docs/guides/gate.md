@@ -92,7 +92,7 @@ qualify Julia inference or an installed GNN parser; use their real arms for that
 | `GNN_RUNTIME_PYTHON` | `gnn` | Selected parser interpreter; required explicitly in source mode |
 | `GNN_TAG_STORE` | `gnn` | Prepared Git store holding the pinned tag, used instead of a live upstream lookup (offline run) |
 | `GNN_BOOTSTRAP` | `gnn` | Independently reviewed bootstrap; fixed digest in `scripts/gnn_source.py` |
-| `GNN_SOURCE_MANIFEST` | `gnn` | Independent complete v5.4.0 package manifest; fixed digest in the adapter |
+| `GNN_SOURCE_MANIFEST` | `gnn` | Independent complete v6.0.0 package manifest; fixed digest in the adapter |
 | `GNN_ORIGIN_MODE` | `gnn` | `installed` (default) or explicitly selected `source`; never automatic fallback |
 | `GNN_PACKAGE_ROOT` | `gnn` | Expected `gnn` directory; required in source mode |
 | `ACTINF_GATE_DIR` | `gnn` | Where a provisioned runtime is cached (default `.gate`, ignored by Git) |
