@@ -1,3 +1,20 @@
+# ActInf_RxInfer — ant-colony T-maze simulation (preserved 2024 exploration)
+#
+# Merged from the `inferants` branch (April 2024). Discrete active-inference
+# ants forage in a T-maze, laying and following pheromone; the script counts
+# completed foraging trips and animates the colony. It predates the GNN
+# document, `src/` and the `run.sh` gate: it does not use RxInfer, is not
+# declared in `specs/`, and is not exercised by the test suite.
+#
+# It needs `Plots`, which `Project.toml` deliberately does not declare. Run it
+# from the repository root in an environment that adds it, for example:
+#
+#     julia --project=. -e 'using Pkg; Pkg.add("Plots")'   # local environment only
+#     julia --project=. examples/ants.jl
+#
+# Output (PNG snapshots and a GIF) is written to `results/` in the working
+# directory; it is not seeded, so runs differ.
+
 using LinearAlgebra
 using Random
 using Distributions
@@ -351,6 +368,7 @@ end
 
 
 function run()
+    mkpath("results")
     GRID_DIMS = (40,40)
     ADD_ANT_EVERY = 20
     NEW_ANT_X_INIT = 20
