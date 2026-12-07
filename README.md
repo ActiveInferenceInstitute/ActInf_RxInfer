@@ -2,7 +2,6 @@
 
 Active Inference and [RxInfer.jl](https://github.com/ReactiveBayes/RxInfer.jl).
 
-[![CI](https://github.com/ActiveInferenceInstitute/ActInf_RxInfer/actions/workflows/ci.yml/badge.svg)](https://github.com/ActiveInferenceInstitute/ActInf_RxInfer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Julia: 1.10+](https://img.shields.io/badge/Julia-1.10%2B-purple.svg)](https://julialang.org/)
 
@@ -21,7 +20,7 @@ Active Inference and [RxInfer.jl](https://github.com/ReactiveBayes/RxInfer.jl).
 
 ## Status
 
-This repository provides a Julia project environment for work connecting Active Inference with RxInfer.jl, the Beta-Bernoulli coin-flip model as a [Generalized Notation Notation](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation) (GNN) document, a package entry point that reads that document, a runnable example, and a test suite. The dependency environment is declared in [`Project.toml`](Project.toml). [`run.sh`](run.sh) is the gate entry point, and CI runs its arms: `./run.sh full` on the long-term support release and on stable, `./run.sh lint` and `./run.sh docs` in one static job, and `./run.sh gnn` as a required conformance job.
+This repository provides a Julia project environment for work connecting Active Inference with RxInfer.jl, the Beta-Bernoulli coin-flip model as a [Generalized Notation Notation](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation) (GNN) document, a package entry point that reads that document, a runnable example, and a test suite. The dependency environment is declared in [`Project.toml`](Project.toml). [`run.sh`](run.sh) is the gate entry point, and CI runs its arms: `./run.sh full` on the long-term support release and on stable, `./run.sh lint` and `./run.sh docs` in one static job, and `./run.sh gnn` as a required conformance job. Hosted GitHub Actions is currently unavailable for the Active Inference Institute organization, so the workflow does not run; the local `./run.sh all` gate (lint, full, docs, gnn) is the evidence for a change, reported arm by arm.
 
 ## Generative-model specification
 
@@ -75,7 +74,7 @@ Conjugate std:    0.01951703487781785
 
 ## Tests
 
-[`run.sh`](run.sh) is the single gate entry point; each arm runs one command and CI calls the same script. [`docs/guides/gate.md`](docs/guides/gate.md) describes every arm, and [`docs/_generated/gate.md`](docs/_generated/gate.md) records the measured wall time of each one.
+[`run.sh`](run.sh) is the single gate entry point; each arm runs one command and the CI workflow calls the same script (hosted Actions is currently unavailable, so run the arms locally). [`docs/guides/gate.md`](docs/guides/gate.md) describes every arm, and [`docs/_generated/gate.md`](docs/_generated/gate.md) records the measured wall time of each one.
 
 ```sh
 ./run.sh             # lint, then the fast arm
