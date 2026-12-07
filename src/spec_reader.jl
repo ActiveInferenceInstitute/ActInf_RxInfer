@@ -23,6 +23,12 @@ end
 """Absolute path of the committed GNN document."""
 const SPEC_PATH = joinpath(dirname(@__DIR__), "specs", "coin_flip.gnn.md")
 
+# Quote a caller-supplied name so it matches literally inside a regex (PCRE \Q...\E).
+function _regex_literal(name::AbstractString)::String
+    occursin("\\E", name) && throw(ArgumentError("name must not contain \\E: $(repr(name))"))
+    return "\\Q" * name * "\\E"
+end
+
 """
     spec_section(path, name) -> String
 
@@ -30,7 +36,7 @@ Return the body of the `## name` section of the GNN document at `path`.
 """
 function spec_section(path::AbstractString, name::AbstractString)::String
     text = read(path, String)
-    header = match(Regex("(?m)^##[ \\t]*" * name * "[ \\t]*\$"), text)
+    header = match(Regex("(?m)^##[ \\t]*" * _regex_literal(name) * "[ \\t]*\$"), text)
     header === nothing && throw(ArgumentError("section '## $name' not found in $path"))
     tail = header.offset + ncodeunits(header.match)
     tail > ncodeunits(text) && return ""
@@ -43,7 +49,7 @@ end
 
 function _spec_scalar_literal(path::AbstractString, key::AbstractString)
     section = spec_section(path, "InitialParameterization")
-    pattern = Regex("(?m)^[ \\t]*" * key * "[ \\t]*=[ \\t]*\\{[ \\t]*\\(([^)]*)\\)[ \\t]*\\}")
+    pattern = Regex("(?m)^[ \\t]*" * _regex_literal(key) * "[ \\t]*=[ \\t]*\\{[ \\t]*\\(([^)]*)\\)[ \\t]*\\}")
     found = match(pattern, section)
     found === nothing && throw(
         ArgumentError("scalar '$key' is not declared in InitialParameterization of $path")

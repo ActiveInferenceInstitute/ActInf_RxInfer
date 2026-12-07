@@ -50,6 +50,26 @@ end
         @test_throws ArgumentError spec_parameters(path)
     end
 
+    @testset "spec reader matches section and key names literally" begin
+        path = joinpath(mktempdir(), "literal.gnn.md")
+        write(path, """
+        # GNN Specification: literal
+
+        ## Model+Name
+
+        Literal
+
+        ## InitialParameterization
+
+        axb={(1.0)}
+        """)
+        @test strip(spec_section(path, "Model+Name")) == "Literal"
+        @test_throws ArgumentError spec_section(path, "Model.Name")
+        @test spec_scalar(path, "axb") == 1.0
+        @test_throws ArgumentError spec_scalar(path, "a.b")
+        @test_throws ArgumentError spec_section(path, "bad\\E")
+    end
+
     @testset "scalar declarations preserve the native numeric contract" begin
         source = read(SPEC_PATH, String)
         function with_scalar(check, key, literal)
