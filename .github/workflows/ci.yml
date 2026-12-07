@@ -1,3 +1,6 @@
+# Hosted GitHub Actions is currently unavailable for the organization, so this
+# workflow does not run; the evidence for a change is `./run.sh all` run
+# locally (docs/guides/gate.md). The jobs are kept in step with run.sh.
 name: ci
 
 on:

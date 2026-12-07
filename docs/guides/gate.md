@@ -4,6 +4,8 @@ Run [`./run.sh`](../../run.sh) from the repository root. The
 [CI workflow](../../.github/workflows/ci.yml) calls the same arms. Run an
 individual arm to check only the surface you changed.
 
+Hosted GitHub Actions is currently unavailable for the Active Inference Institute organization, so the workflow does not run; the local `./run.sh all` gate (lint, full, docs, gnn) is the evidence for a change, reported arm by arm.
+
 ```sh
 ./run.sh            # default arm: lint, then fast
 ./run.sh all        # lint, full, docs, gnn
@@ -45,6 +47,9 @@ codes. The `gnn-conformance` job downloads and verifies the same inputs before
 calling the gate.
 
 ## CI mapping
+
+The jobs below are defined but do not run while hosted GitHub Actions is
+unavailable for the organization; run the same arms locally with `./run.sh all`.
 
 | Job key | Display name | Runs |
 | --- | --- | --- |

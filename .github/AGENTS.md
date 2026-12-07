@@ -1,5 +1,9 @@
 # CI guidance
 
+Hosted GitHub Actions is currently unavailable for the organization, so this
+workflow does not run. The evidence for a change is `./run.sh all` run locally
+(see `docs/guides/gate.md`); keep the workflow in step with `run.sh` anyway.
+
 The workflow runs three jobs, and each one runs an arm of `./run.sh` rather than
 its own copy of a command:
 
