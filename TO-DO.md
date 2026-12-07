@@ -42,7 +42,7 @@ Severity definitions:
 - [x] O1 — Remove public links to the private InstituteOS repository. The handwritten README describes it textually, and the qualified canonical platform renderer now produces the same public-safe boundary in `.aii/README.md`. Its actual generated output passed completeness validation and is applied unchanged; ecosystem relations remain intact.
 - [ ] O2 — Review retirement of `workflows/gnn-fep-migration` and `estate/audit-fixes` with a maintainer. Prior review recorded redundant or superseded changes, but deletion requires a fresh preservation check and explicit authorization. No remote branches were deleted.
 - **Next:** if a rendered target is wanted later, the discrete-POMDP family that GNN's RxInfer.jl renderer targets would need its own model in this repository; the conjugate model declared today is validated but not rendered.
-- **Next:** the `inferants` branch holds a 2024 ants simulation (`ants.jl`) that was never merged and is preserved as is; adopting it would be a separate change.
+- [x] O3 — Merge the 2024 `inferants` ants simulation. Done 2026-12-06 at the maintainer's request: it lives in `examples/ants.jl` with a header describing its scope and its `Plots` requirement; it is outside the gate and the GNN model. The branch can then be deleted.
 
 ## Gate reliability review — 2026-11-13
 
