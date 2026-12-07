@@ -11,3 +11,10 @@ Run from the repository root:
 ```sh
 julia --project=. examples/coin_flip.jl
 ```
+
+[`ants.jl`](ants.jl) is a preserved 2024 exploration merged from the former
+`inferants` branch: discrete active-inference ants forage in a T-maze with
+pheromone trails, and the script animates the colony into `results/`. It does
+not use RxInfer or the GNN document, is not covered by the test suite, and
+needs `Plots`, which [`../Project.toml`](../Project.toml) does not declare.
+See the header of the file for how to run it.

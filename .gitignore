@@ -31,3 +31,6 @@ Manifest.toml
 
 # Template manuscript render outputs
 /output/
+
+# Output of examples/ants.jl
+results/
