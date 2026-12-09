@@ -7,6 +7,7 @@ regressions with actual producer resources live in test_gnn_verification_order.
 
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import json
 import subprocess
@@ -171,6 +172,36 @@ class LanguageVersionTests(unittest.TestCase):
             "1.1",
         )
         self.assertIsNone(vgs.document_language_version("## ModelName\n\nx\n"))
+
+
+
+class SpecificationSelectionTests(unittest.TestCase):
+    def test_the_pin_and_expectations_cover_both_committed_specifications(self):
+        pin = json.loads((ROOT / "specs" / "gnn-pin.json").read_text(encoding="utf-8"))
+        self.assertEqual(pin["spec_files"], list(vgs.SPEC_EXPECTATIONS))
+        for relative, expectation in vgs.SPEC_EXPECTATIONS.items():
+            with self.subTest(spec=relative):
+                document = (ROOT / relative).read_text(encoding="utf-8")
+                self.assertEqual(
+                    vgs.document_language_version(document),
+                    vgs.normalize_language_version(pin["language_version"]),
+                )
+                self.assertIn("## ModelName", document)
+                self.assertEqual(expectation.path, relative)
+                self.assertIs(vgs.expectation_for(ROOT / relative), expectation)
+
+    def test_selection_defaults_to_the_pin_and_accepts_explicit_specs(self):
+        pin = {
+            "spec_files": ["specs/coin_flip.gnn.md", "specs/static_perception.gnn.md"]
+        }
+        self.assertEqual(
+            [path.name for path in vgs.spec_selection(argparse.Namespace(specs=None), pin)],
+            ["coin_flip.gnn.md", "static_perception.gnn.md"],
+        )
+        explicit = (ROOT / "specs" / "static_perception.gnn.md").absolute()
+        self.assertEqual(
+            vgs.spec_selection(argparse.Namespace(specs=[explicit]), pin), [explicit]
+        )
 
 
 if __name__ == "__main__":

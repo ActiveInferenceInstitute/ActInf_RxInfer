@@ -1,9 +1,10 @@
 # Run the GNN conformance gate
 
-Run `./run.sh gnn` from the checkout root to check the committed coin model
-against its pinned parser and the dependency-free Julia reader. Select an
-installed runtime to verify canonical Git installation provenance, or a
-source checkout to verify the files from a named source tree.
+Run `./run.sh gnn` from the checkout root to check both committed models
+against their pinned parser and the dependency-free Julia reader, and to
+re-render the static-perception script. Select an installed runtime to verify
+canonical Git installation provenance, or a source checkout to verify the files
+from a named source tree.
 
 ## Prepare the shared inputs
 
@@ -67,9 +68,11 @@ or different commit fails the check.
 
 ## Read the result
 
-The gate checks the model and Julia reader, runs the shared importer check,
-and then runs the regressions. The JSON receipt is written to
-`docs/_build/gnn/validation-receipt.json`. Exit `0` means conformance passed,
+The gate checks each document in the pin's `spec_files` and the Julia reader,
+re-renders `examples/generated/static_perception.jl` and fails on any byte of
+drift, runs the shared importer check, and then runs the regressions. The JSON
+receipt is written to `docs/_build/gnn/validation-receipt.json` with one entry
+per document under `specs`. Exit `0` means conformance passed,
 `1` means a check failed, and `2` means qualification could not run with the
 selected prerequisites. Run `./run.sh full` to exercise message passing and
 the comparison with the analytic posterior. See the [validation reference](../reference/gnn.md#what-the-validation-checks)

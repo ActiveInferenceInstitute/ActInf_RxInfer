@@ -20,9 +20,11 @@ using RxInfer
 
 include("spec_reader.jl")
 
-export GNNSpecParameters, SPEC_PATH, spec_model_name, spec_parameters, spec_scalar
-export spec_section, spec_summary
+export GNNSpecParameters, SPEC_PATH, STATIC_PERCEPTION_SPEC_PATH
+export spec_model_name, spec_parameters, spec_scalar, spec_section, spec_summary
+export spec_dimensions, spec_matrix
 export analytic_posterior, coin_data, coin_model, coin_posterior
+export static_perception_model, static_perception_posterior
 
 # The Beta-Bernoulli coin-flip model declared by `specs/coin_flip.gnn.md`: the
 # coin bias follows `θ ~ Beta(a, b)` and the observations `y[i]` follow
@@ -85,6 +87,51 @@ checked against.
 function analytic_posterior(y; a::Real, b::Real)
     successes = sum(y)
     return Beta(a + successes, b + length(y) - successes)
+end
+
+# The discrete POMDP declared by `specs/static_perception.gnn.md`. This is the
+# model GNN's RxInfer.jl renderer emits from that document: the generated
+# script's `GnnRxInferModels.pomdp_model` at a single timestep is exactly the
+# two statements below. The comment is attached after the definition for the
+# same GraphPPL reason as `coin_model`.
+@model function static_perception_model(y, A, D)
+    s ~ Categorical(D)
+    y ~ DiscreteTransition(s, A)
+end
+
+@doc """
+    static_perception_model(y, A, D)
+
+The single-observation perception model of `specs/static_perception.gnn.md`:
+`s ~ Categorical(D)` and an observation node `y ~ DiscreteTransition(s, A)`
+with the likelihood matrix `A` (`A[o, s] = P(o | s)`). Supply `y` as a one-hot
+vector.
+""" static_perception_model
+
+"""
+    static_perception_posterior(observation, A, D; iterations = 10) -> Categorical
+
+Run RxInfer message passing for [`static_perception_model`](@ref) on the
+one-hot `observation` (1-based row of `A`) and return the posterior over `s`.
+
+For uniform `D` the result is the analytic update
+`q(s) = D .* A[observation, :] / sum(D .* A[observation, :])`.
+"""
+function static_perception_posterior(
+    observation::Integer, A, D; iterations::Integer = 10
+)
+    states = length(D)
+    if !(1 <= observation <= size(A, 1))
+        throw(ArgumentError("observation $observation is outside 1:$(size(A, 1))"))
+    end
+    y = zeros(Float64, states)
+    y[observation] = 1.0
+    result = infer(
+        model = static_perception_model(A = A, D = D),
+        data = (y = y,),
+        iterations = Int(iterations),
+    )
+    return last(result.posteriors[:s])
 end
 
 end

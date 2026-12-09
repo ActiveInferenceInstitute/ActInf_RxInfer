@@ -5,6 +5,10 @@
   "commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
   "language_version": "GNN v1.1",
   "recorded": "2026-12-06",
+  "spec_files": [
+    "specs/coin_flip.gnn.md",
+    "specs/static_perception.gnn.md"
+  ],
   "parser_files": {
     "src/gnn/__init__.py": "cb4235c063fa29d7c14416a85ce74d7e297e3bbbb09ee72226b07192fec909fd",
     "src/gnn/importers.py": "0f4ef11a00463d26ee0475842fe097255fc9a19563d18a65278fc18b7733302c",
