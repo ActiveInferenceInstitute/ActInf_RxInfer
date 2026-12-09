@@ -1,8 +1,9 @@
 # Test suite for ActInf_RxInfer.
 #
-# The generative model is declared in specs/coin_flip.gnn.md, so these tests
-# read the declarations from that document and check that the RxInfer message
-# passing result agrees with the closed-form conjugate posterior.
+# The generative models are declared in specs/coin_flip.gnn.md and
+# specs/static_perception.gnn.md, so these tests read the declarations from
+# those documents and check that the RxInfer message passing results agree with
+# the closed-form conjugate posterior and the analytic perception posterior.
 #
 # Two arms select the work: `ACTINF_RXINFER_TEST_ARM=fast` runs every testset
 # that does not start RxInfer message passing, and `ACTINF_RXINFER_TEST_ARM=full`
@@ -17,6 +18,7 @@ using Test
 const TEST_ARM = get(ENV, "ACTINF_RXINFER_TEST_ARM", "full")
 const EXPENSIVE_TESTSETS = (
     "message passing reproduces the conjugate posterior",
+    "rendered static-perception model matches the analytic posterior",
     "example script runs against the committed specification",
 )
 const PARAMETERS = spec_parameters()
@@ -133,6 +135,35 @@ end
                   map(Base.Fix1(quantile, reference), [0.025, 0.975]) atol = 1e-8
             @test quantile(reference, 0.025) <= PARAMETERS.theta_true <=
                   quantile(reference, 0.975)
+        end
+
+        @testset "rendered static-perception model matches the analytic posterior" begin
+            # GNN renders specs/static_perception.gnn.md to
+            # examples/generated/static_perception.jl. The model below is that
+            # render's single-timestep perception (`GnnRxInferModels.pomdp_model`
+            # with one observation), and A and D are read from the document the
+            # renderer consumed.
+            rendered = joinpath(
+                dirname(@__DIR__), "examples", "generated", "static_perception.jl"
+            )
+            @test isfile(rendered)
+            @test occursin("ActInf_RxInfer Static Perception Model", read(rendered, String))
+            A = spec_matrix(STATIC_PERCEPTION_SPEC_PATH, "A")
+            D = vec(spec_matrix(STATIC_PERCEPTION_SPEC_PATH, "D"))
+            @test A == [0.9 0.2; 0.1 0.8]
+            @test D == [0.5, 0.5]
+            # The analytic posterior named by the issue: observation 1 is
+            # o=0 and observation 2 is o=1, with the update
+            # D .* A[o, :] / sum(D .* A[o, :]).
+            for (observation, reference) in (
+                (1, (0.9 * 0.5, 0.2 * 0.5) ./ 0.55),
+                (2, (0.1 * 0.5, 0.8 * 0.5) ./ 0.45),
+            )
+                posterior = static_perception_posterior(observation, A, D)
+                @test posterior.p ≈ collect(reference) atol = 1e-6
+                updated = D .* A[observation, :]
+                @test posterior.p ≈ updated ./ sum(updated) atol = 1e-6
+            end
         end
 
         @testset "example script runs against the committed specification" begin

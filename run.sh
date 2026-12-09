@@ -27,9 +27,11 @@
 # pin from its canonical repository into $ACTINF_GATE_DIR with uv. Source mode requires
 # an explicit runtime and artifact. Both modes require the independent bootstrap
 # and full manifest above before any GNN import. The arm checks model conformance
-# (resolving the live tag, or GNN_TAG_STORE offline), then the producer's shared
-# pin/pointer/document checker, then regression tests. Each verdict has its own
-# guarded lifetime, including exit revalidation; -m gnn.importers is not safe.
+# for every pin spec_files entry (resolving the live tag, or GNN_TAG_STORE
+# offline), re-renders the static-perception document and fails on drift, then
+# runs the producer's shared pin/pointer/document checker and regression tests.
+# Each verdict has its own guarded lifetime, including exit revalidation;
+# -m gnn.importers is not safe.
 #
 # There is no `types` arm: this is a Julia repository with no static type
 # checker, and test/runtests.jl is the checked contract.
@@ -139,6 +141,11 @@ arm_gnn() {
     fi
     "$PYTHON" scripts/validate_gnn_spec.py --gnn-runtime "$runtime" --julia "$JULIA" \
         "${tag_check[@]}" --json || return $?
+    # Render the discrete-POMDP document inside the same admitted runtime and
+    # fail when the committed artifact differs from a fresh render by one byte.
+    "$PYTHON" scripts/render_gnn_spec.py --gnn-runtime "$runtime" \
+        --spec specs/static_perception.gnn.md \
+        --output examples/generated/static_perception.jl --check || return $?
     # The same selected runtime runs the checked standalone producer, never an
     # unchecked `-m gnn.importers` import. It revalidates on scope exit too.
     "$runtime" -P scripts/gnn_source.py check --repo . --require-pointer \

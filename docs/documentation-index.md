@@ -17,8 +17,9 @@ the documentation rules are in [`AGENTS.md`](AGENTS.md).
 ## Reference
 
 - [Reference overview](reference/README.md)
-- [`gnn.md`](reference/gnn.md) — the `specs/coin_flip.gnn.md` model declaration,
-  Julia reader, and receipt checks.
+- [`gnn.md`](reference/gnn.md) — the `specs/coin_flip.gnn.md` and
+  `specs/static_perception.gnn.md` model declarations, Julia reader, rendered
+  RxInfer.jl script, and receipt checks.
 - [`resources.md`](reference/resources.md) — upstream RxInfer and Active Inference links.
 
 ## Generated records

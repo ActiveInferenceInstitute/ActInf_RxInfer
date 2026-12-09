@@ -5,7 +5,7 @@ This repository is a small public Julia project environment for Active Inference
 ## Facts to preserve
 
 - The project is defined by [`Project.toml`](Project.toml).
-- The generative model is declared in [`specs/coin_flip.gnn.md`](specs/coin_flip.gnn.md) (Generalized Notation Notation) and is the single source of truth for the prior, observation count, and seed.
+- The generative models are declared in [`specs/coin_flip.gnn.md`](specs/coin_flip.gnn.md) and [`specs/static_perception.gnn.md`](specs/static_perception.gnn.md) (Generalized Notation Notation). The first is the single source of truth for the prior, observation count, and seed; the second is rendered to `examples/generated/static_perception.jl`.
 - The package is `src/ActInf_RxInfer.jl`; `src/spec_reader.jl` contains the dependency-free document reader and must not gain `using` statements.
 - Observation count and seed must be exact integers in the specification. The standalone reader rejects fractional or unrepresentable values before generating data.
 - The runnable example is `examples/coin_flip.jl`; the test suite is `test/runtests.jl`; the gate entry point is `run.sh`; CI is `.github/workflows/ci.yml` and runs `run.sh` arms. Hosted GitHub Actions is currently unavailable for the organization, so the workflow does not run: `./run.sh all` run locally is the merge evidence.
@@ -22,7 +22,8 @@ This repository is a small public Julia project environment for Active Inference
 - Keep public documentation grounded in repository contents or linked public upstream sources.
 - Use relative links for repository files and verify external links when changing them.
 - Keep dependency changes in `Project.toml` and document their purpose.
-- Change the model in `specs/coin_flip.gnn.md` first, then the reader expectations in `scripts/validate_gnn_spec.py`, the recorded example output, and the docs in the same change. Never leave the document describing a model the code does not implement.
+- Change a model in its `specs/*.gnn.md` document first, then its expectations in `scripts/validate_gnn_spec.py`, the recorded output, and the docs in the same change. Never leave a document describing a model the code does not implement. A document listed in the pin's `spec_files` is validated by name; adding one requires both the pin entry and its expectation.
+- `examples/generated/static_perception.jl` is generated. Do not edit it by hand: change the document and run `./run.sh gnn`, which re-renders and drift-checks it.
 - When source code or tests change, update the getting-started guide and this file.
 - Add gate behavior to `run.sh` and document it in `docs/guides/gate.md`; never put a second copy of an arm's command in the workflow or the docs.
 - Do not hand-write measured numbers. `./run.sh measure` writes `docs/_generated/gate.md`, and the `docs` arm fails when the table disagrees with its receipt.

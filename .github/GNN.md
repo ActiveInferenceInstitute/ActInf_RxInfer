@@ -14,23 +14,28 @@ The job provisions Python, uv, Julia and the [v6.0.0 release assets](https://git
 It verifies both file digests before passing `GNN_BOOTSTRAP` and
 `GNN_SOURCE_MANIFEST` to the single `./run.sh gnn` gate.
 
-The arm first runs model conformance. The reviewed producer normalizes the
-pin, and a fresh selected-runtime probe performs parser and verdict
-imports/calls inside source qualification through exit revalidation. Scalars
-still agree across the pinned parser, local regex reader and Julia reader.
-Next, the standalone producer's shared checker validates this pin, this
-pointer and `specs/coin_flip.gnn.md` under its own guarded lifetime. Last,
-regressions cover real producer-source/process admission and dispatch/cache
-behavior.
+The arm first runs model conformance on every pin `spec_files` entry:
+`specs/coin_flip.gnn.md` and `specs/static_perception.gnn.md`. The reviewed
+producer normalizes the pin, and a fresh selected-runtime probe performs parser
+and verdict imports/calls inside source qualification through exit revalidation.
+Scalars still agree across the pinned parser, local regex reader and Julia
+reader; the static-perception matrices are compared with the pinned parser.
+Then the static-perception document is re-rendered with the pinned RxInfer.jl
+renderer and compared byte for byte with the committed
+`examples/generated/static_perception.jl`. Next, the standalone producer's
+shared checker validates this pin and this pointer under its own guarded
+lifetime. Last, regressions cover real producer-source/process admission and
+dispatch/cache behavior.
 
 Installed mode requires genuine matching Git PEP 610, distribution/module
 ownership and complete content. Explicit source mode requires an explicit
 runtime/package artifact and reports its narrower scope. Failed installed
 admission never falls back to source. `run.sh` owns exact commands and tag selection.
 
-The arm parses only `specs/coin_flip.gnn.md`; a model added elsewhere is
-invisible to the model-conformance step, and the shared reader's specification
-check covers exactly the `*.gnn.md` files the repository carries.
+The arm validates exactly the documents named by the pin's `spec_files`; a
+document added elsewhere is invisible until the pin names it and
+`scripts/validate_gnn_spec.py` carries its expectations. The shared reader's
+specification check covers exactly the `*.gnn.md` files the repository carries.
 
 The pin record is validated by that arm, not by the `lint` arm: `lint` checks
 syntax only. A `Pkg.test()` run also reads the document, through the Julia

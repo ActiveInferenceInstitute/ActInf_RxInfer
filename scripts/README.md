@@ -21,12 +21,19 @@ Gate arms and the GNN validation. Every script here is called by
   module and delegates pin normalization, source/origin admission and checking
   to the producer; it is not a second validator.
 - [`validate_gnn_spec.py`](validate_gnn_spec.py) — orchestrates checked pin and
-  guarded parser-probe children in the selected runtime, then compares JSON
-  with unchanged model expectations. Tag/store, language-version and optional
-  Julia-reader checks remain.
+  guarded parser-probe children in the selected runtime for every pin
+  `spec_files` entry, then compares JSON with the per-document expectations.
+  Tag/store, language-version and optional Julia-reader checks remain.
 - [`gnn_parser_probe.py`](gnn_parser_probe.py) — imports no GNN at consumer
   module load. Direct Python and CLI entries keep real GNN imports and verdict
   calls inside the producer lifetime and publish only exit-revalidated JSON.
+- [`render_gnn_spec.py`](render_gnn_spec.py) — renders a document through
+  `gnn_render_probe.py` in the selected runtime, prepends the deterministic
+  pin-commit/spec-SHA-256 header, and writes the committed artifact or fails on
+  drift.
+- [`gnn_render_probe.py`](gnn_render_probe.py) — imports no GNN at consumer
+  module load; performs the pinned RxInfer.jl render inside the producer's
+  qualified source lifetime and revalidates it on scope exit.
 
 Run through the entry point, which supplies the environment:
 

@@ -16,7 +16,7 @@
 
 ## Generative-model specification
 
-- [Generalized Notation Notation](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation) (GNN) — the notation, parser, and renderers used for the `specs/coin_flip.gnn.md` declaration in this repository.
+- [Generalized Notation Notation](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation) (GNN) — the notation, parser, and renderers used for the `specs/*.gnn.md` declarations in this repository.
 - [GNN framework integration guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/gnn/integration/framework_integration_guide.md) — render and execute pipeline, including the RxInfer.jl backend.
 - [GNN RxInfer.jl implementation notes](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/gnn/implementations/rxinfer.md) — what the RxInfer.jl renderer supports.
 - [ActiveBlockference](https://github.com/ActiveInferenceInstitute/ActiveBlockference) — a fleet repository applying the same GNN pattern to a discrete grid-world POMDP.

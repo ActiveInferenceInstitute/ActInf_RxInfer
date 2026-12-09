@@ -13,7 +13,7 @@ specification, the verification gate, and the records the gate produces.
 ## Reference
 
 - [Reference overview](reference/README.md)
-- [Generalized Notation Notation](reference/gnn.md) — the `specs/coin_flip.gnn.md` declaration, Julia reader, and conformance checks.
+- [Generalized Notation Notation](reference/gnn.md) — the `specs/coin_flip.gnn.md` and `specs/static_perception.gnn.md` declarations, Julia reader, render, and conformance checks.
 - [Resources](reference/resources.md) — links to the upstream RxInfer ecosystem and Active Inference references used by this repository.
 
 ## Generated records
