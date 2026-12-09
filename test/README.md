@@ -1,13 +1,14 @@
 # `test/`
 
-[`runtests.jl`](runtests.jl) is the package test suite: it checks the GNN
-declaration and its reader, rejects incomplete documents, generates the declared
-data reproducibly, and verifies the message-passing posterior against the
-closed-form conjugate posterior.
+[`runtests.jl`](runtests.jl) is the package test suite: it checks the two GNN
+declarations and their reader, rejects incomplete documents, generates the
+declared data reproducibly, verifies the coin-flip message-passing posterior
+against the closed-form conjugate posterior, and checks the rendered
+static-perception model against the analytic perception posterior.
 
 Two arms select the work through `ACTINF_RXINFER_TEST_ARM`:
 
-- `./run.sh fast` sets `fast`: the two testsets that start RxInfer message
+- `./run.sh fast` sets `fast`: the three testsets that start RxInfer message
   passing are reported as deferred.
 - `./run.sh full` runs every testset through `Pkg.test()`; CI runs this arm on
   Julia 1.10 and on stable.

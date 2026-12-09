@@ -1,33 +1,47 @@
 # Generalized Notation Notation
 
 [Generalized Notation Notation](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation)
-(GNN) is a text format for declaring Active Inference generative models. The
-Beta-Bernoulli coin-flip model this repository implements is declared as a GNN
-document, so the prior, likelihood, sufficient statistic, and posterior are
-readable outside the Julia code, and the Julia code is built from those
-declarations.
+(GNN) is a text format for declaring Active Inference generative models. This
+repository declares two models as GNN documents: the Beta-Bernoulli coin flip
+it implements in `src/ActInf_RxInfer.jl`, and a discrete static-perception
+POMDP that GNN's RxInfer.jl renderer converts to Julia. Both documents are the
+single source of truth for their models; the first is validated and read, the
+second is validated and rendered.
 
 ## Files
 
 * `specs/coin_flip.gnn.md` — the GNN document for the coin-flip model: latent
   bias `theta`, observations `y`, prior concentrations `a` and `b`, the
   sufficient statistic `k = sum(y)`, and the closed-form conjugate posterior
-  `theta | y ~ Beta(a + k, b + n - k)`.
+  `theta | y ~ Beta(a + k, b + n - k)`. This conjugate model is validated and
+  read by the Julia package; it is not rendered.
+* `specs/static_perception.gnn.md` — the discrete POMDP: hidden state `s`,
+  observation `o`, likelihood `A = [0.9 0.2; 0.1 0.8]`, uniform prior `D`, and
+  a two-action transition tensor `B`. The document is validated and rendered to
+  `examples/generated/static_perception.jl`.
+* `examples/generated/static_perception.jl` — the committed RxInfer.jl render
+  of the static-perception document. Do not edit it by hand; `./run.sh gnn`
+  re-renders it and fails on the first byte of drift.
 * `specs/gnn-pin.json` — the pin record (`gnn-importer-pin/v1`): upstream
   repository, tag `v6.0.0`, commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041`,
-  language version, and SHA-256 digests of the parser files that validate the
-  document, including the shared reader `src/gnn/importers.py`.
+  language version, the `spec_files` the arm validates, and SHA-256 digests of
+  the parser files that validate the documents, including the shared reader
+  `src/gnn/importers.py`.
 * `.github/GNN.md` — the pointer that records what the conformance job parses
   and what it deliberately does not scan.
 * `src/spec_reader.jl` — the dependency-free reader. `spec_parameters()` returns
-  the declared prior, observation count, and seed; `examples/coin_flip.jl` and
-  `test/runtests.jl` use it instead of repeating numbers in code.
+  the coin-flip prior, observation count, and seed; `spec_matrix()` reads a
+  declared matrix such as the static-perception `A` and `D`. `examples/coin_flip.jl`
+  and `test/runtests.jl` use it instead of repeating numbers in code.
 * `scripts/validate_gnn_spec.py` and `scripts/gnn_parser_probe.py` — the
-  pinned-parser validation described below.
+  pinned-parser validation of every pin `spec_files` entry, described below.
+* `scripts/render_gnn_spec.py` and `scripts/gnn_render_probe.py` — the render
+  adapter and its guarded child. They render the static-perception document
+  inside the same admitted runtime and drift-check the committed Julia file.
 
-The document is hand-authored and is the single source of truth for the model.
-Changing the model means changing the document, the reader's expectations, and
-the recorded example output together.
+The documents are hand-authored and are the single source of truth for their
+models. Changing a model means changing its document, its expectations in
+`scripts/validate_gnn_spec.py`, and the recorded output together.
 
 ## Julia API
 
@@ -40,20 +54,37 @@ y = coin_data(parameters.theta_true, parameters.n_observations)
 posterior = coin_posterior(y; a = parameters.prior_a, b = parameters.prior_b)
 reference = analytic_posterior(y; a = parameters.prior_a, b = parameters.prior_b)
 spec_model_name(SPEC_PATH)                        # "ActInf_RxInfer Beta-Bernoulli Coin Flip"
+
+A = spec_matrix(STATIC_PERCEPTION_SPEC_PATH, "A") # [0.9 0.2; 0.1 0.8]
+D = vec(spec_matrix(STATIC_PERCEPTION_SPEC_PATH, "D"))  # uniform prior
+posterior = static_perception_posterior(1, A, D)  # single-observation message passing
 ```
 
-`spec_section`, `spec_scalar`, `spec_model_name`, `spec_parameters`, and
-`spec_summary` live in `src/spec_reader.jl`, which has no `using` statements so
-that a bare Julia binary can read the document. `spec_summary` prints
-`key=value` lines; `scripts/validate_gnn_spec.py` compares them with the pinned
-parser's view of the same document.
+`spec_section`, `spec_scalar`, `spec_model_name`, `spec_parameters`,
+`spec_summary`, `spec_dimensions`, and `spec_matrix` live in `src/spec_reader.jl`,
+which has no `using` statements so that a bare Julia binary can read the
+documents. `spec_summary` prints the coin-flip `key=value` lines;
+`scripts/validate_gnn_spec.py` compares them with the pinned parser's view of
+the same document. The static-perception document is read for its name and its
+declared matrices; it does not declare the coin-flip parameters.
 
 ## Commands
 
 See the [GNN conformance guide](../guides/gnn_conformance.md) for the gate
 command, its runtime inputs, and the offline tag-store procedure. For a direct
-validator call, `--gnn-runtime` overrides `GNN_RUNTIME_PYTHON`. A direct call
-without a tag option records `tag_binding.status=unresolvable-offline`.
+validator call, `--gnn-runtime` overrides `GNN_RUNTIME_PYTHON`; repeat `--spec`
+to choose documents, or omit it to validate the pin's `spec_files`. A direct
+call without a tag option records `tag_binding.status=unresolvable-offline`.
+
+The gate re-renders the static-perception document after validation:
+
+```sh
+python3 scripts/render_gnn_spec.py --gnn-runtime <runtime> --check
+```
+
+Without `--check` the same command writes `examples/generated/static_perception.jl`.
+The header names the source pin commit and the document's SHA-256, so the render
+is self-describing and reproducible across hosts.
 
 ## In CI
 
@@ -66,27 +97,50 @@ the exact specification and scope the job checks.
 1. The standalone producer accepts `specs/gnn-pin.json` as a
    `gnn-importer-pin/v1` record naming the exact upstream release. Its complete
    package manifest and every pin-declared parser digest match the selected source.
-2. The document parses with the pinned `gnn` parser with no errors or warnings,
-   and the parser version equals the pinned tag. The parser is imported from the
-   digest-verified package, the pin's `language_version` equals both the
+2. Each selected document parses with the pinned `gnn` parser with no errors or
+   warnings, and the parser version equals the pinned tag. The parser is imported
+   from the digest-verified package, the pin's `language_version` equals both the
    document's `GNNVersionAndFlags` and the parser's reported version
    (`language-version-mismatch`), and the pin's tag resolves to the pinned
    commit (`tag-commit-mismatch`, with `--verify-tag-remote`).
 3. The declared model name, `StateSpaceBlock` variables and dimensions, the
-   connection graph, the `InitialParameterization` scalars, the ontology
-   annotations, and the section list match the expectations in
-   `scripts/validate_gnn_spec.py`, and the equation section states the conjugate
-   posterior `theta | y ~ Beta(a + k, b + n - k)`.
-4. The declared scalars are read three ways — the pinned parser, the Python
-   reader, and `src/spec_reader.jl` — and must agree.
-5. The pinned semantic validator accepts the document and the consistency
-   checker reports it as consistent.
+   connection graph, the `InitialParameterization` scalars and matrices, the
+   ontology annotations, and the section list match the per-document
+   expectations in `scripts/validate_gnn_spec.py`, and the equation section
+   states each model's named posterior.
+4. The coin-flip scalars are read three ways — the pinned parser, the Python
+   reader, and `src/spec_reader.jl` — and must agree; the static-perception
+   matrices are compared with the pinned parser's view.
+5. The pinned semantic validator accepts every document and the consistency
+   checker reports each as consistent.
+6. The static-perception document renders with the pinned RxInfer.jl renderer,
+   and the committed `examples/generated/static_perception.jl` is byte-identical
+   to the fresh render.
 
-The receipt also records `language_version`, `parser_language_version`,
-`tag_binding`, `revision` and `source_qualification`. Installed revision is
-verified only for admitted `installed-vcs` origin; source mode is explicitly
-labeled. The receipt is written to `docs/_build/gnn/validation-receipt.json`
-(`--receipt` overrides it).
+The receipt records one entry per document under `specs`, each with its own
+`parser_success`, `semantic_valid`, `consistency_score`, `julia_reader`,
+`revision` and `failures`; the top level aggregates them and keeps
+`language_version`, `tag_binding`, `revision` and `source_qualification`.
+Installed revision is verified only for admitted `installed-vcs` origin; source
+mode is explicitly labeled. The receipt is written to
+`docs/_build/gnn/validation-receipt.json` (`--receipt` overrides it).
+
+## Validated and rendered models
+
+| Document | Gate | Output |
+| --- | --- | --- |
+| `specs/coin_flip.gnn.md` | validated; read by `spec_parameters` | none; the conjugate model is implemented directly |
+| `specs/static_perception.gnn.md` | validated and rendered | `examples/generated/static_perception.jl` |
+
+GNN's RxInfer.jl renderer targets discrete POMDPs, so the coin-flip conjugate
+model stays validated-only while the static-perception POMDP exercises
+GNN → Julia code generation. The rendered script's inferred posterior over the
+hidden state is checked in `test/runtests.jl` against the analytic update
+`q(s) = D .* A[o, :] / sum(D .* A[o, :])`: observation 1 gives
+`(0.818182, 0.181818)`, observation 2 gives `(0.111111, 0.888889)`, to `1e-6`.
+The generated script depends on GNN's `GnnRxInferModels` package for its
+`pomdp_model` definition, so the Julia test runs the same model definition in
+the package rather than loading the whole simulation script.
 
 ## GNN–FEP migration: adopted
 
@@ -128,12 +182,13 @@ exercises the scientific calculation.
 
 ## Scope
 
-The document covers the conjugate Beta-Bernoulli model of
-`examples/coin_flip.jl` and the observations, prior, seed, and summary
-statistics the repository verifies. GNN's framework renderers target discrete
-POMDPs and linear-Gaussian state spaces; this conjugate model is not rendered
-to another framework here, and no renderer output is claimed. The document is
-validated and consumed directly.
+The documents cover the conjugate Beta-Bernoulli model of
+`examples/coin_flip.jl` and its observations, prior, seed, and summary
+statistics, plus the discrete static-perception POMDP and its rendered RxInfer.jl
+script. GNN's framework renderers target discrete POMDPs and linear-Gaussian
+state spaces; the conjugate model is validated and consumed directly, and only
+the discrete POMDP is rendered. The rendered file is committed as reviewable
+evidence of GNN → RxInfer code generation, not as a second scientific model.
 
 ## Related work
 

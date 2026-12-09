@@ -30,13 +30,15 @@ julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.status()'
 
 ## What is available now
 
-- [`specs/coin_flip.gnn.md`](../../specs/coin_flip.gnn.md) — the generative model declared in Generalized Notation Notation (GNN).
-- `src/ActInf_RxInfer.jl` — the package: `spec_*` readers, `coin_model`, `coin_data`, `coin_posterior`, and `analytic_posterior`.
+- [`specs/coin_flip.gnn.md`](../../specs/coin_flip.gnn.md) — the Beta-Bernoulli generative model declared in Generalized Notation Notation (GNN).
+- [`specs/static_perception.gnn.md`](../../specs/static_perception.gnn.md) — a discrete static-perception POMDP, also declared in GNN and rendered by the pinned renderer to [`examples/generated/static_perception.jl`](../../examples/generated/static_perception.jl).
+- `src/ActInf_RxInfer.jl` — the package: `spec_*` readers, `coin_model`, `coin_data`, `coin_posterior`, `analytic_posterior`, `static_perception_model`, and `static_perception_posterior`.
 - `src/spec_reader.jl` — the dependency-free document reader.
 - `examples/coin_flip.jl` — the runnable example.
 - `test/runtests.jl` — the test suite.
 - `test/test_run_gate.py` — offline dispatcher and provisioning-cache regressions; these do not substitute for Julia or pinned-parser qualification.
-- `scripts/validate_gnn_spec.py` — the pinned-parser conformance check.
+- `scripts/validate_gnn_spec.py` — the pinned-parser conformance check for both documents.
+- `scripts/render_gnn_spec.py` — the pinned-renderer write/drift check for `examples/generated/static_perception.jl`.
 - `run.sh` — the gate entry point; see [`gate.md`](gate.md).
 
 Run the example:
@@ -79,8 +81,9 @@ Run the tests:
 
 From the repository root, `./run.sh` runs `lint` and then `fast`. The
 [gate overview](gate.md) lists every arm. Follow the
-[GNN conformance guide](gnn_conformance.md) to validate the committed document
-with the pinned parser as a separate check.
+[GNN conformance guide](gnn_conformance.md) to validate the committed documents
+with the pinned parser, and to re-render the static-perception script, as a
+separate check.
 
 For upstream usage documentation and runnable examples, see [RxInfer documentation](https://docs.rxinfer.com/) and [RxInfer examples](https://examples.rxinfer.com/).
 

@@ -70,6 +70,7 @@ if name == "host-python":
         "scripts/lint.py": "lint",
         "scripts/check_links.py": "links",
         "scripts/validate_gnn_spec.py": "validator",
+        "scripts/render_gnn_spec.py": "render",
     }
     if args[0] in phases:
         record(phases[args[0]])
@@ -352,6 +353,14 @@ class RunGateTests(unittest.TestCase):
         self.fixture.seed_cache(COMMIT)
         self.assert_exit(self.fixture.run("gnn", GATE_FIXTURE_FAIL="validator"), FAILURE)
         self.assertIn("validator", self.fixture.phases())
+        self.assertNotIn("reader", self.fixture.phases())
+        self.assertNotIn("unit-tests", self.fixture.phases())
+
+    def test_failed_render_never_reaches_shared_checker(self):
+        self.fixture.seed_cache(COMMIT)
+        self.assert_exit(self.fixture.run("gnn", GATE_FIXTURE_FAIL="render"), FAILURE)
+        self.assertIn("validator", self.fixture.phases())
+        self.assertIn("render", self.fixture.phases())
         self.assertNotIn("reader", self.fixture.phases())
         self.assertNotIn("unit-tests", self.fixture.phases())
 

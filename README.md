@@ -28,6 +28,14 @@ The model is declared in [`specs/coin_flip.gnn.md`](specs/coin_flip.gnn.md): lat
 
 [`specs/gnn-pin.json`](specs/gnn-pin.json) retains GNN `v6.0.0` at commit `574a43ed2` and its parser digests. The independently checked standalone producer reads that pin before any GNN import. [`scripts/validate_gnn_spec.py`](scripts/validate_gnn_spec.py) checks the model with the admitted parser and Julia reader; the producer's shared checker then validates the pin, [`.github/GNN.md`](.github/GNN.md) and document. `./run.sh gnn` owns both steps. See [`docs/reference/gnn.md`](docs/reference/gnn.md) for required resources, admission modes and proof limits.
 
+[`specs/static_perception.gnn.md`](specs/static_perception.gnn.md) declares a
+discrete static-perception POMDP (likelihood `A = [0.9 0.2; 0.1 0.8]`, uniform
+prior `D`, two-action `B`). GNN's pinned RxInfer.jl renderer generates
+[`examples/generated/static_perception.jl`](examples/generated/static_perception.jl)
+from it; `./run.sh gnn` re-renders the file and fails on drift, and
+`test/runtests.jl` checks the rendered model's perception against the analytic
+posterior.
+
 GNN maintains a [downstream adoption
 guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/gnn/integration/downstream_adoption.md)
 for repositories that consume the notation.
@@ -82,7 +90,7 @@ Conjugate std:    0.01951703487781785
 ./run.sh gnn         # the pinned GNN conformance check
 ```
 
-The `fast` arm runs the suite without the two testsets that start RxInfer message passing. The `full` arm explicitly sets `ACTINF_RXINFER_TEST_ARM=full` before `Pkg.test()`, overriding an inherited `fast` setting. The suite reads the committed GNN document and checks the declared model, reader errors, reproducible data generation, and agreement between message passing and the conjugate posterior.
+The `fast` arm runs the suite without the three testsets that start RxInfer message passing. The `full` arm explicitly sets `ACTINF_RXINFER_TEST_ARM=full` before `Pkg.test()`, overriding an inherited `fast` setting. The suite reads the committed GNN documents and checks the declared models, reader errors, reproducible data generation, agreement between message passing and the conjugate posterior, and the rendered static-perception posterior against its analytic value.
 
 Follow the [GNN conformance guide](docs/guides/gnn_conformance.md) to obtain
 the verified release files, select a runtime, and read the gate result.
