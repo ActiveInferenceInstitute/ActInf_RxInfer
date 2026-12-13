@@ -24,6 +24,7 @@ export GNNSpecParameters, SPEC_PATH, STATIC_PERCEPTION_SPEC_PATH
 export spec_model_name, spec_parameters, spec_scalar, spec_section, spec_summary
 export spec_dimensions, spec_matrix
 export analytic_posterior, coin_data, coin_model, coin_posterior
+export predictive_count, batch_information
 export static_perception_model, static_perception_posterior
 
 # The Beta-Bernoulli coin-flip model declared by `specs/coin_flip.gnn.md`: the
@@ -88,6 +89,8 @@ function analytic_posterior(y; a::Real, b::Real)
     successes = sum(y)
     return Beta(a + successes, b + length(y) - successes)
 end
+
+include("prediction.jl")
 
 # The discrete POMDP declared by `specs/static_perception.gnn.md`. This is the
 # model GNN's RxInfer.jl renderer emits from that document: the generated

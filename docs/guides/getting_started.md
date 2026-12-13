@@ -87,6 +87,13 @@ separate check.
 
 For upstream usage documentation and runnable examples, see [RxInfer documentation](https://docs.rxinfer.com/) and [RxInfer examples](https://examples.rxinfer.com/).
 
+## Predict another batch
+
+Use the [Julia prediction example](../reference/prediction.md) to compare
+a count forecast and the expected information from more tosses under the
+same bias. The [paper guide](../manuscript/README.md) explains how the
+recorded sequence supplies the graphics and how to verify the Julia replay.
+
 ## Reproducibility note
 
 This repository intentionally does not commit `Manifest.toml`; it is ignored by [`.gitignore`](../../.gitignore). The project-level version bounds in [`Project.toml`](../../Project.toml) describe the supported dependency families, and the recorded example output names the versions it was produced with. Once reproducible application or research runs are added, the repository should decide whether a committed manifest is appropriate for those workflows.
