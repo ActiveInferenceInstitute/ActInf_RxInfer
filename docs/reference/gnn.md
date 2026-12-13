@@ -68,6 +68,9 @@ documents. `spec_summary` prints the coin-flip `key=value` lines;
 the same document. The static-perception document is read for its name and its
 declared matrices; it does not declare the coin-flip parameters.
 
+The fitted Beta belief also feeds [predictive counts and expected information](prediction.md).
+These functions analyze the same observation model under a shared bias.
+
 ## Commands
 
 See the [GNN conformance guide](../guides/gnn_conformance.md) for the gate

@@ -30,6 +30,16 @@ There is no `types` arm: this is a Julia repository with no static type checker
 and no formatter configured, so `test/runtests.jl` and `scripts/lint.py` are the
 checked contract. Add a `types` arm only together with the checker it runs.
 
+## Numerical and illustration checks
+
+The existing Python discovery step in the GNN arm also runs
+[the coin replay tests](../../test/test_coin_replay.py). They check the
+specification digest, conjugate summaries, count probabilities, information
+values, image digests and opening order. Python 3.11 or later supplies the
+TOML reader. These tests use no plotting dependencies. The
+[paper workflow](../manuscript/README.md) covers regenerating the graphics,
+checking the exact Julia environment and comparing PDF and HTML pixels.
+
 ## The fast arm
 
 The suite marks its message-passing testsets as expensive. The `fast` arm sets

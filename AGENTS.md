@@ -31,6 +31,17 @@ This repository is a small public Julia project environment for Active Inference
 - Keep checked-bootstrap and complete-manifest admission across every direct and child entry. Execute the same checked bytes under a non-GNN identity and keep actual GNN calls inside qualification through exit revalidation. Installed-origin failure never authorizes source fallback. Explicit-source proof does not certify an installed runtime, hosted delivery or scientific execution.
 - Do not commit secrets, credentials, private paths, generated local manifests, or machine-specific artifacts. `Manifest.toml` and `docs/_build/` stay ignored.
 
+## Forecast and paper checks
+
+- [Prediction code](src/prediction.jl) operates on a Beta belief. Treat the
+  future batch as sharing one bias. The expected information uses natural logs.
+- Use [the manuscript guide](docs/manuscript/README.md) to export and check the
+  seeded replay, regenerate all illustrations and validate PDF and HTML order.
+  Keep the tracked numerical payload and figure hashes generated from those
+  commands. The plot runtime belongs to the pinned template.
+- [The replay tests](test/test_coin_replay.py) use integer-combination and
+  entropy identities independently of the Julia distribution methods.
+
 ## Verification
 
 `./run.sh` is the only gate entry point; every arm runs one command and CI runs
