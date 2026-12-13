@@ -33,6 +33,7 @@ are never edited by hand.
 ## Repository references
 
 - [Repository overview](../README.md)
+- [Active Inference Skills bundle](../skills/README.md)
 - [Repository rules for agents](../AGENTS.md)
 - [Contribution guide](../CONTRIBUTING.md)
 - [Security policy](../SECURITY.md)

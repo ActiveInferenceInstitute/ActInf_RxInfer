@@ -9,6 +9,7 @@ specification, the verification gate, and the records the gate produces.
 - [Getting started](guides/getting_started.md) — install Julia, activate the project, instantiate dependencies, run the example and tests, and inspect the environment.
 - [Gate](guides/gate.md) — the `./run.sh` arms (`lint`, `fast`, `full`, `docs`, `gnn`, `measure`), their environments, and the CI mapping.
 - [GNN conformance](guides/gnn_conformance.md) — prepare the verified release files, select a runtime, and read the receipt.
+- [Active Inference Skills bundle](../skills/README.md)
 
 ## Reference
 
