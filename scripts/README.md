@@ -1,8 +1,17 @@
 # `scripts/`
 
-Gate arms and the GNN validation. Every script here is called by
-[`../run.sh`](../run.sh); the arms and their environments are documented in
-[`../docs/guides/gate.md`](../docs/guides/gate.md).
+The [gate guide](../docs/guides/gate.md) documents the arms of
+[`run.sh`](../run.sh). The separate [manuscript guide](../docs/manuscript/README.md)
+covers the optional render workflow.
+
+## Paper
+
+- [`coin_evidence.jl`](coin_evidence.jl) runs Julia inference and exports the seeded replay.
+- [`coin_checks.py`](coin_checks.py) checks the replay through independent identities.
+- [`illustrate.py`](illustrate.py) generates and compares the opening illustrations.
+- [`paper.py`](paper.py) stages template inputs and verifies the rendered paper.
+
+## Gate
 
 - [`lint.py`](lint.py) — the `lint` arm. Parses every tracked `.jl` file (a
   `:incomplete` or `:error` node fails), compiles every `.py` file, loads every

@@ -80,6 +80,16 @@ Conjugate mean:   0.7400793650793651
 Conjugate std:    0.01951703487781785
 ```
 
+## Forecast a batch
+
+The [illustrated manuscript](docs/manuscript/README.md) traces the seeded
+tosses from the GNN declaration to a posterior and a forecast. For a fitted
+Beta belief `q`, `predictive_count(q, m)` returns the distribution of successes
+in another batch sharing one bias. `batch_information(q, m)` computes the
+expected information about that bias in nats. The
+[Julia walkthrough](docs/reference/prediction.md) includes an executable
+example, the covariance calculation and numerical limits.
+
 ## Tests
 
 [`run.sh`](run.sh) is the single gate entry point; each arm runs one command and the CI workflow calls the same script (hosted Actions is currently unavailable, so run the arms locally). [`docs/guides/gate.md`](docs/guides/gate.md) describes every arm, and [`docs/_generated/gate.md`](docs/_generated/gate.md) records the measured wall time of each one.

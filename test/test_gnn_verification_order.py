@@ -68,7 +68,8 @@ class GNNAdmissionTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory(prefix="actinf-gnn-admission-")
         self.addCleanup(directory.cleanup)
-        self.work = Path(directory.name)
+        # Compare the same canonical root reported by the producer on aliased temp paths.
+        self.work = Path(directory.name).resolve(strict=True)
         self.package = self.work / "source" / "gnn"
         shutil.copytree(
             self.template, self.package,
@@ -451,7 +452,11 @@ document = Path({str(SPEC)!r})
         launches = [json.loads(line) for line in log.read_text().splitlines()]
         self.assertEqual(
             [Path(args[1]).name for args in launches],
-            ["gnn_source.py", "gnn_parser_probe.py"],
+            ["gnn_source.py"] + ["gnn_parser_probe.py"] * len(self.pin["spec_files"]),
+        )
+        self.assertEqual(
+            [Path(args[args.index("--spec") + 1]).resolve() for args in launches[1:]],
+            [(ROOT / path).resolve() for path in self.pin["spec_files"]],
         )
         self.assertTrue(all(args[0] == "-P" for args in launches))
 
