@@ -3,7 +3,9 @@
 ## Illustrated reading order
 
 The [cover](figures/cover.png) shows the recorded sequence in reading order.
-Each green dot represents a success and each gold dot a failure.
+A filled circle represents a success and an open square a failure. The
+dashed vertical line marks the posterior mean. The central interval is a
+posterior probability statement conditional on the recorded data.
 
 | PDF page | Graphical abstract | Comparison |
 |---|---|---|
