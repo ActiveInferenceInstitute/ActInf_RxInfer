@@ -1,8 +1,17 @@
 paper:
   title: A Beta–Bernoulli Reference Check for RxInfer and Generalized Notation Notation
-  subtitle: A declared model and an analytic check of message passing in Julia
+  subtitle: From message passing to predictive uncertainty and expected information
+  cover:
+    image: figures/cover.png
+    alt: Seeded tosses in reading order with successes in green and failures in gold above the posterior density for the shared bias.
+  frontmatter:
+  - front_sequence.md
+  - front_posterior.md
+  - front_predictive.md
+  - front_information.md
 authors:
 - name: Active Inference Institute
+  orcid_status: not applicable to a group author
 publication:
   repository_url: https://github.com/ActiveInferenceInstitute/ActInf_RxInfer
   release_status: unreleased
@@ -22,3 +31,8 @@ render:
     slides: false
     docx: false
     epub: false
+rendering:
+  section_breaks: false
+  include_date: false
+  cover_height_fraction: 0.58
+  front_matter_figure_height_fraction: 0.69

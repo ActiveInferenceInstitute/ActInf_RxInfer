@@ -43,6 +43,11 @@ are never edited by hand.
 
 ## Manuscript
 
+- [Reversing the observed sequence](manuscript/front_sequence.md)
+- [Checking the inferred bias](manuscript/front_posterior.md)
+- [Predicting a future count](manuscript/front_predictive.md)
+- [Measuring the expected gain](manuscript/front_information.md)
+- [Prediction and information in Julia](reference/prediction.md)
 - [Manuscript source and rendering](manuscript/README.md)
 - [Abstract](manuscript/00_abstract.md)
 - [Model and analytic prediction](manuscript/01_model.md)

@@ -113,6 +113,47 @@ end
                   coin_data(PARAMETERS.theta_true, PARAMETERS.n_observations; rng = MersenneTwister(7)))
     end
 
+    @testset "shared-bias prediction and expected information" begin
+        prior = Beta(PARAMETERS.prior_a, PARAMETERS.prior_b)
+        y = Bool[true, true, false]
+        updated = analytic_posterior(y; a = PARAMETERS.prior_a, b = PARAMETERS.prior_b)
+        a, b = params(updated)
+        p = mean(updated)
+        @test pdf(predictive_count(prior, 0), 0) == 1
+        @test pdf(predictive_count(updated, 1), 1) ≈ p
+        pair = predictive_count(updated, 2)
+        @test pdf(pair, 2) ≈ p * (a + 1) / (a + b + 1)
+        @test pdf(pair, 2) - p^2 ≈ var(updated)
+        @test pdf(pair, 1) ≈ 2a * b / ((a + b) * (a + b + 1))
+        for m in (3, 12, 50)
+            law = predictive_count(updated, m)
+            @test sum(pdf(law, x) for x in 0:m) ≈ 1
+            @test mean(law) ≈ m * p
+            @test var(law) ≈ m * p * (1 - p) * (1 + (m - 1) / (a + b + 1))
+        end
+
+        uniform = Beta(1, 1)
+        @test all(x -> pdf(predictive_count(uniform, 5), x) ≈ 1/6, 0:5)
+        @test batch_information(updated, 0) == 0
+        @test batch_information(uniform, 1) ≈ log(2) - 0.5
+        gains = [batch_information(updated, n) for n in 0:8]
+        @test all(diff(gains) .> 0)
+        @test all(gains .<= log.(1:9))
+        @test mean(predictive_count(Beta(0.5, 1.5), 4)) ≈ 1
+        @test_throws ArgumentError predictive_count(Beta(Inf, 1.0), 2)
+        @test all(diff(diff(gains)) .< 0)
+        @test gains[end] ≈ batch_information(Beta(b, a), 8)
+        # Chain rule after one toss, with both conditional posteriors averaged.
+        @test batch_information(updated, 4) ≈ batch_information(updated, 1) +
+            p * batch_information(Beta(a + 1, b), 3) +
+            (1 - p) * batch_information(Beta(a, b + 1), 3)
+        for horizon in (-1, true, big(typemax(Int)) + 1)
+            @test_throws ArgumentError predictive_count(updated, horizon)
+            @test_throws ArgumentError batch_information(updated, horizon)
+        end
+        @test_throws MethodError predictive_count(updated, 2.5)
+    end
+
     if TEST_ARM == "fast"
         @testset "deferred to the full arm" begin
             for name in EXPENSIVE_TESTSETS
