@@ -3,7 +3,7 @@ paper:
   subtitle: From message passing to predictive uncertainty and expected information
   cover:
     image: figures/cover.png
-    alt: Seeded tosses in reading order with successes in green and failures in gold above the posterior density for the shared bias.
+    alt: Seeded tosses in reading order with filled red circles for successes and hollow squares for failures above the posterior density for the shared bias.
   frontmatter:
   - front_sequence.md
   - front_posterior.md
