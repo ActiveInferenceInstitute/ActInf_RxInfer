@@ -1,5 +1,9 @@
 # A Beta–Bernoulli Reference Check for RxInfer and Generalized Notation Notation
 
+**Daniel Ari Friedman**
+
+Active Inference Institute
+
 ## Illustrated reading order
 
 The [cover](figures/cover.png) shows the recorded sequence in reading order.
