@@ -14,3 +14,11 @@ Authoring rules for this directory are in [`AGENTS.md`](AGENTS.md).
 ## Manuscript
 
 - [Manuscript source and rendering](manuscript/README.md)
+
+## How does the shared coin bias affect the next batch?
+
+Start with the prior and sufficient statistic in the
+[coin model](manuscript/01_model.md). Compare the
+[replay evidence](manuscript/02_evidence.md) with the independent Beta update. For the
+next batch, integrate over the same uncertain bias for every toss. Substituting the
+posterior mean into a binomial law discards variation between possible biases.
