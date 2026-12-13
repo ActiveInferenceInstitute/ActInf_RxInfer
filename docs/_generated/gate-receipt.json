@@ -4,28 +4,28 @@
       "arm": "lint",
       "command": "./run.sh lint",
       "exit": 0,
-      "seconds": 0.17
+      "seconds": 0.14
     },
     {
       "arm": "fast",
       "command": "./run.sh fast",
       "exit": 0,
-      "seconds": 3.41,
+      "seconds": 3.57,
       "tests": {
-        "deferred": 2,
-        "passed": 17,
-        "total": 19
+        "deferred": 3,
+        "passed": 71,
+        "total": 74
       }
     },
     {
       "arm": "full",
       "command": "./run.sh full",
       "exit": 0,
-      "seconds": 10.3,
+      "seconds": 10.24,
       "tests": {
         "deferred": 0,
-        "passed": 26,
-        "total": 26
+        "passed": 88,
+        "total": 88
       }
     },
     {
@@ -33,28 +33,28 @@
       "command": "./run.sh gnn",
       "exit": 0,
       "gnn": {
-        "commit": "75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf",
-        "version": "5.1.0"
+        "commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+        "version": "6.0.0"
       },
-      "seconds": 1.12
+      "seconds": 24.97
     },
     {
       "arm": "docs",
       "command": "./run.sh docs",
       "exit": 0,
-      "seconds": 0.14
+      "seconds": 0.09
     }
   ],
   "host": {
-    "julia": "julia version 1.13.3",
+    "julia": "julia version 1.13.4",
     "machine": "arm64",
-    "python": "3.15.2",
+    "python": "3.14.10",
     "system": "Darwin",
-    "uv": "uv 0.13.7 (Homebrew 2026-11-03 aarch64-apple-darwin)"
+    "uv": "uv 0.13.7 (316c827e0 2026-11-03 aarch64-apple-darwin)"
   },
-  "recorded": "2026-11-12T16:22:25Z",
+  "recorded": "2026-12-13T02:59:22Z",
   "repository": {
-    "commit": "7085ab9ab7e31bd55737b1508e98a8231914dd9f",
+    "commit": "0bd2da8c78115fec2088ce7eec01251b8ecccffa",
     "dirty": true
   },
   "schema": "actinf-rxinfer-gate/v1"
