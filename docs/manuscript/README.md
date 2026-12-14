@@ -82,3 +82,17 @@ committed source assets, then checks the contents and abstract pages.
 
 Check `output/pdf/` and `output/web/` in the source checkout for the assembled
 paper. The validation verdict and provenance are recorded in `output/reports/`.
+
+## Reading the equations offline
+
+Keep the full `output/web/` directory together. Serve it on the loopback
+interface to load the locally bundled MathJax scripts and fonts, then open
+[the local edition](http://127.0.0.1:8000/) in a browser.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory output/web
+```
+
+The PDF and HTML use the same numbered displays. To cite a particular
+formula, use the stable `eq:` identifier on its Markdown display. The
+printed number can change when a section moves.
