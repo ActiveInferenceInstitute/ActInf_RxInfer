@@ -57,8 +57,9 @@ Install Git, uv, Node.js with npm, Pandoc, pandoc-crossref, XeLaTeX, BibTeX and 
 Run from the source checkout root.
 
 ```bash
-source_checkout="$(pwd -P)"
-slug="$(basename "$source_checkout")"
+slug=ActInf_RxInfer
+source_root="$(pwd -P)"
+revision="$(git rev-parse HEAD)"
 renderer_checkout="$(mktemp -d)/template"
 git clone --filter=blob:none --no-checkout https://github.com/docxology/template.git "$renderer_checkout"
 git -C "$renderer_checkout" sparse-checkout set infrastructure scripts projects
@@ -66,10 +67,12 @@ git -C "$renderer_checkout" checkout --detach 87704feae0a4490ef7dad9c931d268e8c3
 cd "$renderer_checkout"
 uv sync --locked
 npm ci --ignore-scripts --no-audit --no-fund
+mkdir -p projects/working
+source_checkout="$renderer_checkout/projects/working/$slug"
+git clone --no-checkout --no-hardlinks "$source_root" "$source_checkout"
+git -C "$source_checkout" checkout --detach "$revision"
 "$renderer_checkout/.venv/bin/python" "$source_checkout/scripts/illustrate.py" --check
 "$renderer_checkout/.venv/bin/python" "$source_checkout/scripts/paper.py" stage
-mkdir -p projects/working
-ln -s "$source_checkout" "projects/working/$slug"
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project "working/$slug"
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project "working/$slug"
 "$renderer_checkout/.venv/bin/python" "$source_checkout/scripts/paper.py" verify
@@ -80,5 +83,22 @@ before writing the template figure registry. The final check compares the
 ordered image pixels in PDF and the exact image bytes in HTML with the
 committed source assets, then checks the contents and abstract pages.
 
-Check `output/pdf/` and `output/web/` in the source checkout for the assembled
+Check `output/pdf/` and `output/web/` in `$source_checkout` for the assembled
 paper. The validation verdict and provenance are recorded in `output/reports/`.
+
+## Reading the equations offline
+
+The renderer installs local math assets beneath its project directory. Stage
+the committed revision inside the template checkout as shown above. A
+symbolic link to a source directory outside that checkout fails the asset
+path check. Keep the full `output/web/` directory together. Serve it on the loopback
+interface to load the locally bundled MathJax scripts and fonts, then open
+[the local edition](http://127.0.0.1:8000/) in a browser.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory "$source_checkout/output/web"
+```
+
+The PDF and HTML use the same numbered displays. To cite a particular
+formula, use the stable `eq:` identifier on its Markdown display. The
+printed number can change when a section moves.

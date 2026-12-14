@@ -13,7 +13,7 @@ Beta density. With $\mathrm{B}$ denoting the beta function, this gives
 
 $$
   P(X=x\mid y)=\binom{m}{x}\frac{\mathrm{B}(A+x,B+m-x)}{\mathrm{B}(A,B)}.
-$$
+$$ {#eq:beta-binomial-prediction}
 
 Conditional on the bias, future tosses are independent. After averaging over
 the bias, two distinct outcomes have covariance $\operatorname{Var}(\theta\mid y)
@@ -23,7 +23,7 @@ covariances gives, for $m\geq 1$,
 $$
   E[X\mid y]=mp,\qquad
   \operatorname{Var}(X\mid y)=mp(1-p)\left(1+\frac{m-1}{T+1}\right).
-$$
+$$ {#eq:batch-predictive-moments}
 
 Fixing the bias at $p$ retains the mean and drops the covariance term.
 The two forecasts coincide for one toss. For a larger batch the difference
@@ -40,7 +40,7 @@ expected posterior change in nats,
 
 $$
   I_m=\sum_{x=0}^{m}P(X=x\mid y)\,D_{\mathrm{KL}}(q_x\Vert q).
-$$
+$$ {#eq:batch-information-gain}
 
 At a fixed current dataset $y$, let $H$ denote predictive entropy in nats
 and $h$ binary entropy. The chain rule gives
