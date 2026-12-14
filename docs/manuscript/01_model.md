@@ -4,6 +4,6 @@ The hidden probability $\theta$ of a success has prior $\operatorname{Beta}(a,b)
 
 $$
   p(\theta \mid y) = \operatorname{Beta}(a+k,b+n-k).
-$$
+$$ {#eq:beta-posterior}
 
 The sufficient statistics are $n$ and $k$. The reference comparison is grounded in the same observed outcomes passed to the factor graph. The model declaration supplies defaults to the example and tests. The dependency-free reader and the RxInfer package entry point are separate components [@rxinfer-gnn; @rxinfer-reference].
