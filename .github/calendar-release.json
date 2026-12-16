@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/ActInf_RxInfer",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "Project.toml",
+    "run.sh",
+    "test/runtests.jl"
+  ],
+  "rationale": "The calendar label identifies the Julia examples and reusable project source while dependency compatibility remains in Project.toml."
+}
