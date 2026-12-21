@@ -54,7 +54,7 @@ External link verification (HTTP status, `curl -sL`, 2026-08-02):
 | https://julialang.org | 200 |
 | https://docs.julialang.org | 200 |
 | https://en.wikipedia.org/wiki/Factor_graph | 200 |
-| https://github.com/ActiveInferenceInstitute/InstituteOS | 404 (not linked) |
+| `https://github.com/ActiveInferenceInstitute/InstituteOS` | 404 (not linked) |
 | https://rxinfer.ml | 404 (dead; replaced) |
 | https://docs.rxinfer.ml | 404 (dead; replaced) |
 
