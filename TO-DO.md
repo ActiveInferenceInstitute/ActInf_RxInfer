@@ -48,7 +48,7 @@ Severity definitions:
 
 - [x] R1 — Force the full Julia test arm despite an inherited `fast` setting. Verified with the actual Julia package suite and example, not only dispatcher fixtures.
 - [x] R2 — Propagate provisioning failures, invalidate stale markers before mutation, reuse a matching cache and publish success atomically. Offline regression cases cover failure transitions and dispatch; they do not qualify a GNN installation.
-- [ ] R3 — Pre-import caller cutover at the unchanged v5.1.0 pin is implemented and governed local real-source/process admission plus affected dispatch regressions pass. All callers use the independently checked producer and complete manifest through exit revalidation. Installed distribution/PEP 610, full tag/Julia GNN-arm acceptance and hosted resource delivery remain separate obligations; explicit-source evidence does not close them. Preserve historical L6/L7 receipts and see `docs/reference/gnn.md`.
+- [ ] R3 — Pre-import caller cutover at the unchanged v6.0.0 pin is implemented and governed local real-source/process admission plus affected dispatch regressions pass. All callers use the independently checked producer and complete manifest through exit revalidation. Installed distribution/PEP 610, full tag/Julia GNN-arm acceptance and hosted resource delivery remain separate obligations; explicit-source evidence does not close them. Preserve historical L6/L7 receipts and see `docs/reference/gnn.md`.
 - [x] R4 — Replace deprecated array-quantile calls with upstream-recommended scalar mapping. The actual full Julia suite and example pass with an inherited `fast` setting; the scientific model, dependency bounds and historical recorded output remain unchanged.
 
 ## Canonical sidecar regeneration — 2026-11-16
