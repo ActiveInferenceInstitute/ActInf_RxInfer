@@ -107,7 +107,7 @@ the verified release files, select a runtime, and read the gate result.
 
 ## Dependencies
 
-The project declares [RxInfer.jl](https://github.com/ReactiveBayes/RxInfer.jl) 6, [ReactiveMP.jl](https://github.com/ReactiveBayes/ReactiveMP.jl) 7, and supporting Julia packages for probability distributions and statistics. Version bounds are recorded in `Project.toml`; the repository does not pin a committed `Manifest.toml`. `Plots` and `FileIO` are no longer declared: nothing in the package, examples, or tests used them, and their native dependencies (Qt, FFMPEG, GR) do not resolve on every host. Add them to your environment with `Pkg.add("Plots")` if you want them.
+The project declares [RxInfer.jl](https://github.com/ReactiveBayes/RxInfer.jl) 6, [ReactiveMP.jl](https://github.com/ReactiveBayes/ReactiveMP.jl) 7, and supporting Julia packages for probability distributions and statistics. Version bounds are recorded in `Project.toml`; the repository does not pin a committed `Manifest.toml`. `Plots` and `FileIO` are no longer declared: nothing in the package or tests used them; the out-of-gate `examples/ants.jl` adds `Plots` itself, and their native dependencies (Qt, FFMPEG, GR) do not resolve on every host. Add them to your environment with `Pkg.add("Plots")` if you want them.
 
 ## Resources
 

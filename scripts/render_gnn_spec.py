@@ -45,14 +45,14 @@ def _display(path: Path) -> str:
         return str(path)
 
 
-def provenance_header(spec: Path, commit: str, digest: str) -> str:
+def provenance_header(spec: Path, commit: str, digest: str, tag: str) -> str:
     """Return the deterministic header inserted after the shebang line."""
 
     return "\n".join(
         (
             HEADER_RULE,
             f"# Rendered from {_display(spec)} by GNN's RxInfer.jl renderer.",
-            f"# Source pin: Generalized_Notation_Notation {commit} (v6.0.0).",
+            f"# Source pin: Generalized_Notation_Notation {commit} ({tag}).",
             f"# Specification SHA-256: {digest}",
             f"# Render: python -P scripts/gnn_render_probe.py --spec {_display(spec)}",
             "# Drift check: ./run.sh gnn re-renders this file and fails on any change.",
@@ -109,7 +109,7 @@ def render(*, spec: Path, admission: argparse.Namespace) -> dict[str, Any]:
         ):
             raise source.Unavailable("the render probe did not complete source qualification")
         rendered = raw.read_text(encoding="utf-8")
-    header = provenance_header(spec, qualification["commit"], digest)
+    header = provenance_header(spec, qualification["commit"], digest, pin["tag"])
     return {"text": with_header(rendered, header), "header": header, "digest": digest}
 
 
