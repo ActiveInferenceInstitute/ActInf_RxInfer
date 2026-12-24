@@ -154,6 +154,46 @@ end
         @test_throws MethodError predictive_count(updated, 2.5)
     end
 
+    @testset "count information agrees with ordered coin sequences" begin
+        atol = 1e-12
+        for (a, b) in ((1//2, 3//2), (5//2, 3//4))
+            prior = Beta(Float64(a), Float64(b))
+            @testset "Beta($a, $b), horizon $horizon" for horizon in 0:6
+                mass = 0//1
+                gain = 0.0
+                gain_without_multiplicity = 0.0
+                # Each bit is a toss, including the single empty string at horizon zero.
+                for sequence in 0:((1 << horizon) - 1)
+                    heads, tails = a, b
+                    weight = 1//1
+                    # Multiply the exact conditional probabilities along this prefix.
+                    for bit in 0:(horizon - 1)
+                        if isodd(sequence >> bit)
+                            weight *= heads / (heads + tails)
+                            heads += 1
+                        else
+                            weight *= tails / (heads + tails)
+                            tails += 1
+                        end
+                    end
+                    posterior = Beta(Float64(heads), Float64(tails))
+                    contribution = weight * kldivergence(posterior, prior)
+                    mass += weight
+                    gain += contribution
+                    # At horizon two, dropping one mixed string keeps one string per count.
+                    if horizon == 2 && sequence != 0b10
+                        gain_without_multiplicity += contribution
+                    end
+                end
+                @test mass == 1
+                @test isapprox(batch_information(prior, horizon), gain; atol, rtol = 0)
+                if horizon == 2
+                    @test gain - gain_without_multiplicity > atol
+                end
+            end
+        end
+    end
+
     if TEST_ARM == "fast"
         @testset "deferred to the full arm" begin
             for name in EXPENSIVE_TESTSETS

@@ -94,6 +94,9 @@ a count forecast and the expected information from more tosses under the
 same bias. The [paper guide](../manuscript/README.md) explains how the
 recorded sequence supplies the graphics and how to verify the Julia replay.
 
+Both test arms compare count-based expected information with an exact
+predictive weighting of every ordered sequence of up to six tosses.
+
 ## Reproducibility note
 
 This repository intentionally does not commit `Manifest.toml`; it is ignored by [`.gitignore`](../../.gitignore). The project-level version bounds in [`Project.toml`](../../Project.toml) describe the supported dependency families, and the recorded example output names the versions it was produced with. Once reproducible application or research runs are added, the repository should decide whether a committed manifest is appropriate for those workflows.

@@ -35,6 +35,8 @@ This repository is a small public Julia project environment for Active Inference
 
 - [Prediction code](src/prediction.jl) operates on a Beta belief. Treat the
   future batch as sharing one bias. The expected information uses natural logs.
+- [The Julia suite](test/runtests.jl) cross-checks count information against
+  complete ordered toss sequences, including the multiplicity of mixed outcomes.
 - Use [the manuscript guide](docs/manuscript/README.md) to export and check the
   seeded replay, regenerate all illustrations and validate PDF and HTML order.
   Keep the tracked numerical payload and figure hashes generated from those
