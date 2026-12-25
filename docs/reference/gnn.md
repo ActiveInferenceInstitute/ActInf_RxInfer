@@ -23,7 +23,7 @@ second is validated and rendered.
   of the static-perception document. Do not edit it by hand; `./run.sh gnn`
   re-renders it and fails on the first byte of drift.
 * `specs/gnn-pin.json` — the pin record (`gnn-importer-pin/v1`): upstream
-  repository, tag `v6.0.0`, commit `574a43ed25670d52e1e6c0a8418ab25cb2f47041`,
+  repository, tag `v6.0.0`, commit `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`,
   language version, the `spec_files` the arm validates, and SHA-256 digests of
   the parser files that validate the documents, including the shared reader
   `src/gnn/importers.py`.
