@@ -9,7 +9,7 @@ from a named source tree.
 ## Prepare the shared inputs
 
 Download the [bootstrap script](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py)
-and the [source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json)
+and the [source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/56024aa2ba7a07864eb9c985df2d23dc1914392d/interop/v6.0.0-fe5f9cc0-source-manifest.json)
 from the distribution for the tag in [`specs/gnn-pin.json`](../../specs/gnn-pin.json).
 Verify each file against the independently recorded SHA-256 value in
 [`scripts/gnn_source.py`](../../scripts/gnn_source.py). The gate checks these

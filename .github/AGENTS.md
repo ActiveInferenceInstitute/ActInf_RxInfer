@@ -14,7 +14,7 @@ its own copy of a command:
 - `gnn conformance (pinned)` (key `gnn-conformance`) runs `./run.sh gnn` with
   the independently verified release assets. The arm validates the document
   against the parser pinned in `specs/gnn-pin.json` (currently v6.0.0, commit
-  `574a43ed`) before calling the producer's shared pin, pointer, and document
+  `fe5f9cc0`) before calling the producer's shared pin, pointer, and document
   checker. It verifies parser digests, resolves the exact tag, and compares
   the document and parser language versions with the pin.
 
@@ -26,7 +26,7 @@ Rules:
 - The conformance job installs Python and `uv` through
   `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`,
   and `./run.sh gnn` provisions the pinned revision (currently v6.0.0, commit
-  `574a43ed2`) into `.gate/gnn-runtime`. It is a required check and must not be
+  `fe5f9cc0d`) into `.gate/gnn-runtime`. It is a required check and must not be
   converted into a skip when the runtime cannot be provisioned; an unavailable
   runtime is exit `2`, never a pass.
 - The test matrix runs `Pkg.test()`, which resolves dependencies from

@@ -1,7 +1,7 @@
 #!/usr/bin/env julia
 # ---------------------------------------------------------------------------
 # Rendered from specs/static_perception.gnn.md by GNN's RxInfer.jl renderer.
-# Source pin: Generalized_Notation_Notation 574a43ed25670d52e1e6c0a8418ab25cb2f47041 (v6.0.0).
+# Source pin: Generalized_Notation_Notation fe5f9cc0d717e71e3855e0029843da4cc98ef3d4 (v6.0.0).
 # Specification SHA-256: 7ce0458e9684ae51238cca3fee8416e9523cf3b5c156b82325dd6b4dfdbf1981
 # Render: python -P scripts/gnn_render_probe.py --spec specs/static_perception.gnn.md
 # Drift check: ./run.sh gnn re-renders this file and fails on any change.

@@ -9,7 +9,7 @@
   `A = [0.9 0.2; 0.1 0.8]`, uniform prior `D`, and a two-action `B`. It is the
   single source of truth for [`../examples/generated/static_perception.jl`](../examples/generated/static_perception.jl).
 - [`gnn-pin.json`](gnn-pin.json) — the upstream repository, tag `v6.0.0`, commit
-  `574a43ed25670d52e1e6c0a8418ab25cb2f47041`, language version, the
+  `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`, language version, the
   `spec_files` the gate validates, and the SHA-256 of each parser file,
   including the shared `src/gnn/importers.py` reader.
 

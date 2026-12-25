@@ -6,7 +6,7 @@ executes, so the command exists in one place: `run.sh`.
 
 The arm reads `specs/gnn-pin.json` (`gnn-importer-pin/v1`), which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
-(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`), language version GNN v1.1,
+(`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`), language version GNN v1.1,
 with SHA-256 digests for the parser files under `src/gnn/`, including the shared
 reader `src/gnn/importers.py`.
 
