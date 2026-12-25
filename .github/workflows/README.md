@@ -15,7 +15,9 @@ The conformance job installs Python 3.12 and `uv` through
 then `./run.sh gnn` provisions the commit from `specs/gnn-pin.json` into
 `.gate/gnn-runtime` and digest-verifies the parser files before use. It is
 required and fails (exit `2`, "not run") rather than skips when the runtime
-cannot be provisioned.
+cannot be provisioned. Its resource-verification step reads the artifact-only
+release-resource commit and digests from `release_resources` in
+`specs/gnn-pin.json` instead of naming them in the workflow.
 
 Arms, environments, and the measured wall times are documented in
 [`../../docs/guides/gate.md`](../../docs/guides/gate.md) and

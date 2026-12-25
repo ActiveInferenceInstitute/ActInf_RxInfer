@@ -24,6 +24,9 @@ PIN_PATH = ROOT / "specs" / "gnn-pin.json"
 REPOSITORY = "ActiveInferenceInstitute/Generalized_Notation_Notation"
 COMMIT = "fe5f9cc0d717e71e3855e0029843da4cc98ef3d4"
 TAG = "v6.0.0"
+# The bootstrap comes from the artifact-only root commit; the matching manifest
+# has its own commit under release_resources in specs/gnn-pin.json.
+RESOURCE_COMMIT = "e9fc507386259a6d04f45ae0e1e5991d0b0cec28"
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
 MANIFEST_SHA256 = "1b11d90e06f1580e8a99b276fd5861ddb5b3c73d80bdd4352d2f3543ec5335b7"
 

@@ -10,9 +10,15 @@ The arm reads `specs/gnn-pin.json` (`gnn-importer-pin/v1`), which pins
 with SHA-256 digests for the parser files under `src/gnn/`, including the shared
 reader `src/gnn/importers.py`.
 
-The job provisions Python, uv, Julia and the [v6.0.0 release assets](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0).
-It verifies both file digests before passing `GNN_BOOTSTRAP` and
-`GNN_SOURCE_MANIFEST` to the single `./run.sh gnn` gate.
+The job sets up Python, uv and Julia, then downloads the two reviewed resources
+from separate commits recorded under `release_resources` in `specs/gnn-pin.json`.
+The bootstrap comes from the artifact-only root commit
+`e9fc507386259a6d04f45ae0e1e5991d0b0cec28`; the complete manifest for the pinned
+parser comes from `56024aa2ba7a07864eb9c985df2d23dc1914392d`. Neither is the
+v6.0.0 parser source commit named above. The workflow derives both download URLs
+and digests from the pin and checks both files before passing `GNN_BOOTSTRAP`
+and `GNN_SOURCE_MANIFEST` to `./run.sh gnn`. The gate also checks the files
+against its independently frozen digests.
 
 The arm first runs model conformance on every pin `spec_files` entry:
 `specs/coin_flip.gnn.md` and `specs/static_perception.gnn.md`. The reviewed

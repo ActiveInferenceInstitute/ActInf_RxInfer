@@ -54,7 +54,17 @@ runs everything. Direct test-suite invocation accepts `fast` and `full`
 The [GNN conformance guide](gnn_conformance.md) covers the verified release
 files, installed and source modes, the offline tag store, and receipt exit
 codes. The `gnn-conformance` job downloads and verifies the same inputs before
-calling the gate.
+calling the gate. [`specs/gnn-pin.json`](../../specs/gnn-pin.json) records the
+v6.0.0 parser source commit separately from the two `release_resources`
+commits: the artifact-only root commit for the bootstrap and a different
+commit for the complete manifest of the pinned parser. The workflow derives
+each download URL and SHA-256 check from that record; the gate also checks both
+files against independently frozen digests.
+
+Installed-distribution qualification (Git PEP 610 installation provenance, full
+tag/Julia GNN-arm acceptance, and hosted release-resource delivery) remains open
+under [TO-DO R3](../../TO-DO.md); local explicit-source receipts do not establish
+it.
 
 ## CI mapping
 

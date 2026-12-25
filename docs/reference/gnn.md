@@ -26,7 +26,12 @@ second is validated and rendered.
   repository, tag `v6.0.0`, commit `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`,
   language version, the `spec_files` the arm validates, and SHA-256 digests of
   the parser files that validate the documents, including the shared reader
-  `src/gnn/importers.py`.
+  `src/gnn/importers.py`. Its `release_resources` block records the reviewed
+  bootstrap at artifact-only root commit `e9fc507386259a6d04f45ae0e1e5991d0b0cec28`
+  and the complete manifest for the pinned parser at commit
+  `56024aa2ba7a07864eb9c985df2d23dc1914392d`. CI derives each resource URL and
+  digest check from this record, and the gate verifies both files against
+  independently frozen digests.
 * `.github/GNN.md` — the pointer that records what the conformance job parses
   and what it deliberately does not scan.
 * `src/spec_reader.jl` — the dependency-free reader. `spec_parameters()` returns
@@ -104,8 +109,9 @@ the exact specification and scope the job checks.
    warnings, and the parser version equals the pinned tag. The parser is imported
    from the digest-verified package, the pin's `language_version` equals both the
    document's `GNNVersionAndFlags` and the parser's reported version
-   (`language-version-mismatch`), and the pin's tag resolves to the pinned
-   commit (`tag-commit-mismatch`, with `--verify-tag-remote`).
+   (`language-version-mismatch`). The gate also resolves the tag, either live
+   or from a prepared Git store, and rejects a different commit
+   (`tag-commit-mismatch`).
 3. The declared model name, `StateSpaceBlock` variables and dimensions, the
    connection graph, the `InitialParameterization` scalars and matrices, the
    ontology annotations, and the section list match the per-document
@@ -182,6 +188,12 @@ exit, and the adapter rechecks its independent inputs before publishing the
 result. The receipt covers parser admission and conformance for the selected
 runtime. The [Julia example](../guides/getting_started.md#what-is-available-now)
 exercises the scientific calculation.
+
+Installed-distribution qualification is not complete: Git PEP 610 installation
+provenance, full tag/Julia GNN-arm acceptance, and hosted release-resource
+delivery remain open in [TO-DO R3](../../TO-DO.md). Local explicit-source/process
+evidence does not certify an installed runtime, hosted delivery, or scientific
+execution.
 
 ## Scope
 
