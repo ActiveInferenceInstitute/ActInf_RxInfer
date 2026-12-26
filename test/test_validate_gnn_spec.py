@@ -204,5 +204,27 @@ class SpecificationSelectionTests(unittest.TestCase):
         )
 
 
+class ReleaseResourcePinTests(unittest.TestCase):
+    def test_recorded_release_resources_match_the_frozen_adapter(self):
+        pin = json.loads((ROOT / "specs" / "gnn-pin.json").read_text(encoding="utf-8"))
+        resources = pin["release_resources"]
+        source = vgs.source
+        self.assertEqual((pin["tag"], pin["commit"]), (source.TAG, source.COMMIT))
+        self.assertEqual(resources["commit"], source.RESOURCE_COMMIT)
+        self.assertNotEqual(resources["commit"], pin["commit"])
+        self.assertEqual(
+            resources["bootstrap"],
+            {"path": "gnn_bootstrap.py", "sha256": source.BOOTSTRAP_SHA256},
+        )
+        self.assertEqual(
+            resources["source_manifest"],
+            {
+                "commit": "56024aa2ba7a07864eb9c985df2d23dc1914392d",
+                "path": "interop/v6.0.0-fe5f9cc0-source-manifest.json",
+                "sha256": source.MANIFEST_SHA256,
+            },
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

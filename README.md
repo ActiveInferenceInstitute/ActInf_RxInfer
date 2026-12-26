@@ -20,13 +20,22 @@ Active Inference and [RxInfer.jl](https://github.com/ReactiveBayes/RxInfer.jl).
 
 ## Status
 
-This repository provides a Julia project environment for work connecting Active Inference with RxInfer.jl, the Beta-Bernoulli coin-flip model as a [Generalized Notation Notation](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation) (GNN) document, a package entry point that reads that document, a runnable example, and a test suite. The dependency environment is declared in [`Project.toml`](Project.toml). [`run.sh`](run.sh) is the gate entry point, and CI runs its arms: `./run.sh full` on the long-term support release and on stable, `./run.sh lint` and `./run.sh docs` in one static job, and `./run.sh gnn` as a required conformance job. Hosted GitHub Actions is currently unavailable for the Active Inference Institute organization, so the workflow does not run; the local `./run.sh all` gate (lint, full, docs, gnn) is the evidence for a change, reported arm by arm.
+This repository provides a Julia project environment for work connecting Active Inference with RxInfer.jl, the Beta-Bernoulli coin-flip model as a [Generalized Notation Notation](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation) (GNN) document, a package entry point that reads that document, a runnable example, and a test suite. The dependency environment is declared in [`Project.toml`](Project.toml). [`run.sh`](run.sh) is the gate entry point, and CI runs its arms: `./run.sh full` on the long-term support release and on stable, `./run.sh lint` and `./run.sh docs` in one static job, and `./run.sh gnn` as a required conformance job. Hosted GitHub Actions is currently unavailable for the Active Inference Institute organization, so the workflow does not run; the local `./run.sh all` gate (lint, full, docs, gnn) is the evidence for a change, reported arm by arm. Installed-distribution qualification (Git PEP 610 installation provenance, full tag/Julia GNN-arm acceptance, and hosted release-resource delivery) is not complete; local evidence records explicit-source/process admission and does not certify it (see [TO-DO R3](TO-DO.md) and [`docs/reference/gnn.md`](docs/reference/gnn.md)).
 
 ## Generative-model specification
 
 The model is declared in [`specs/coin_flip.gnn.md`](specs/coin_flip.gnn.md): latent bias `theta ~ Beta(a, b)`, observations `y_i ~ Bernoulli(theta)`, the sufficient statistic `k = sum(y)`, and the closed-form conjugate posterior `theta | y ~ Beta(a + k, b + n - k)`. The Julia code reads the declared prior, observation count, and seed instead of repeating them: `spec_parameters(SPEC_PATH)` loads them through the dependency-free reader [`src/spec_reader.jl`](src/spec_reader.jl).
 
-[`specs/gnn-pin.json`](specs/gnn-pin.json) retains GNN `v6.0.0` at commit `fe5f9cc0d` and its parser digests. The independently checked standalone producer reads that pin before any GNN import. [`scripts/validate_gnn_spec.py`](scripts/validate_gnn_spec.py) checks the model with the admitted parser and Julia reader; the producer's shared checker then validates the pin, [`.github/GNN.md`](.github/GNN.md) and document. `./run.sh gnn` owns both steps. See [`docs/reference/gnn.md`](docs/reference/gnn.md) for required resources, admission modes and proof limits.
+[`specs/gnn-pin.json`](specs/gnn-pin.json) retains GNN `v6.0.0` at commit
+`fe5f9cc0d` and its parser digests. The `release_resources` record also pins the
+separate download locations and digests for the reviewed bootstrap and matching
+source manifest. The independently checked standalone producer reads the pin
+before any GNN import. [`scripts/validate_gnn_spec.py`](scripts/validate_gnn_spec.py)
+checks the model with the admitted parser and Julia reader; the producer's
+shared checker then validates the pin, [`.github/GNN.md`](.github/GNN.md) and
+document. `./run.sh gnn` owns both steps. See
+[`docs/reference/gnn.md`](docs/reference/gnn.md) for admission modes and proof
+limits.
 
 [`specs/static_perception.gnn.md`](specs/static_perception.gnn.md) declares a
 discrete static-perception POMDP (likelihood `A = [0.9 0.2; 0.1 0.8]`, uniform

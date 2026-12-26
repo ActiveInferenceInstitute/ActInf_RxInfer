@@ -16,7 +16,10 @@ its own copy of a command:
   against the parser pinned in `specs/gnn-pin.json` (currently v6.0.0, commit
   `fe5f9cc0`) before calling the producer's shared pin, pointer, and document
   checker. It verifies parser digests, resolves the exact tag, and compares
-  the document and parser language versions with the pin.
+  the document and parser language versions with the pin. The release assets
+  come from the artifact-only commit recorded under `release_resources` in the
+  same pin record, distinct from the v6.0.0 source commit; the workflow derives
+  their URLs and digests from that record.
 
 Rules:
 

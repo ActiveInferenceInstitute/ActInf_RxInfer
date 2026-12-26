@@ -8,19 +8,25 @@ from a named source tree.
 
 ## Prepare the shared inputs
 
+The v6.0.0 source pin is `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`.
+The [pin record](../../specs/gnn-pin.json) lists separate download locations and
+digests under `release_resources`; CI derives its URLs and checksum checks
+from that record.
+
 Download the [bootstrap script](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py)
-and the [source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/56024aa2ba7a07864eb9c985df2d23dc1914392d/interop/v6.0.0-fe5f9cc0-source-manifest.json)
-from the distribution for the tag in [`specs/gnn-pin.json`](../../specs/gnn-pin.json).
-Verify each file against the independently recorded SHA-256 value in
-[`scripts/gnn_source.py`](../../scripts/gnn_source.py). The gate checks these
-digests again before it runs the bootstrap or imports the parser. Use absolute
-paths, a Python 3.12–3.14 parser runtime, and Julia. The gate looks for `julia`
-on `PATH` or uses `JULIA_BIN` when set.
+from the artifact-only root commit and the matching
+[source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/56024aa2ba7a07864eb9c985df2d23dc1914392d/interop/v6.0.0-fe5f9cc0-source-manifest.json)
+from its separately pinned commit. Verify each file against the SHA-256 in
+the pin and the independent value in [`scripts/gnn_source.py`](../../scripts/gnn_source.py).
+The gate checks these digests again before it runs the bootstrap or imports
+the parser. Use absolute paths, a Python 3.12–3.14 parser runtime, and Julia.
+The gate looks for `julia` on `PATH` or uses `JULIA_BIN` when set.
+
 [Upstream release record](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0)
 
 ```sh
 export GNN_BOOTSTRAP=/path/to/verified/gnn_bootstrap.py
-export GNN_SOURCE_MANIFEST=/path/to/verified/v6.0.0-source-manifest.json
+export GNN_SOURCE_MANIFEST=/path/to/verified/v6.0.0-fe5f9cc0-source-manifest.json
 ```
 
 ## Check an installed runtime
@@ -77,3 +83,8 @@ per document under `specs`. Exit `0` means conformance passed,
 selected prerequisites. Run `./run.sh full` to exercise message passing and
 the comparison with the analytic posterior. See the [validation reference](../reference/gnn.md#what-the-validation-checks)
 and the [gate overview](gate.md).
+
+Installed-distribution qualification (Git PEP 610 installation provenance, full
+tag/Julia GNN-arm acceptance, and hosted release-resource delivery) remains open
+under [TO-DO R3](../../TO-DO.md); local explicit-source receipts do not establish
+it.
