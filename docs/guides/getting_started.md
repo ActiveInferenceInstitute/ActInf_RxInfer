@@ -85,6 +85,11 @@ From the repository root, `./run.sh` runs `lint` and then `fast`. The
 with the pinned parser, and to re-render the static-perception script, as a
 separate check.
 
+Read the [gate measurements](../_generated/gate.md) alongside the
+[parser pin](../../specs/gnn-pin.json). A historical GNN pass applies only
+to the recorded parser revision. See the [gate guide](gate.md#measurement-provenance)
+before using the table as evidence.
+
 For upstream usage documentation and runnable examples, see [RxInfer documentation](https://docs.rxinfer.com/) and [RxInfer examples](https://examples.rxinfer.com/).
 
 ## Predict another batch

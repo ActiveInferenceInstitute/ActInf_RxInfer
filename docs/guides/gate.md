@@ -22,13 +22,30 @@ do not copy numbers from it into prose, and do not edit it by hand.
 | `lint` | `python3 scripts/lint.py` | Every tracked and untracked-but-not-ignored `.jl` file parses, every `.py` file compiles, every `.json` file is valid JSON, and every `.sh` file passes `bash -n` and carries the executable bit. | `julia`, `python3`, `bash` |
 | `fast` | `ACTINF_RXINFER_TEST_ARM=fast julia --project=. --startup-file=no test/runtests.jl` | The declared GNN models, the reader's error paths, and reproducible data generation. The three testsets that start RxInfer message passing (two coin-flip, one static-perception) are reported as deferred. | `julia` with the project instantiated |
 | `full` | `ACTINF_RXINFER_TEST_ARM=full julia --project=. --startup-file=no -e 'using Pkg; Pkg.test()'` | Every testset, through the package's `test` target, even when the caller exports `ACTINF_RXINFER_TEST_ARM=fast`. This is the command CI runs on both Julia versions. | `julia` |
-| `docs` | `python3 scripts/check_links.py` then `python3 scripts/gate_report.py --check` | Relative Markdown links resolve, `#fragment` targets exist, `docs/index.md` links every documentation page, `docs/documentation-index.md` lists every long-lived page, and the generated measurement table matches its receipt. External URLs are not fetched. | `python3` |
+| `docs` | `python3 scripts/check_links.py` then `python3 scripts/gate_report.py --check` | Relative Markdown links resolve, `#fragment` targets exist, `docs/index.md` links every documentation page, `docs/documentation-index.md` lists every long-lived page, and the generated table matches its receipt and the GNN pin comparison. External URLs are not fetched. | `python3` |
 | `gnn` | `./run.sh gnn` (sole implementation of model conformance, rendering, standalone producer checking and regressions) | Checked bootstrap and complete exact-pin manifest; guarded imports/verdicts and exit revalidation; genuine installed Git origin or explicitly labeled source artifact; tag binding; unchanged model/reader agreement for both documents; byte-identical re-render of the static-perception script | Selected parser runtime/dependencies, both reviewed resources, Julia reader, and prepared tag store or admitted remote lookup |
 | `measure` | `python3 scripts/gate_report.py` | Times every arm once and rewrites `docs/_generated/gate.md` from `docs/_generated/gate-receipt.json`. | Everything the arms need |
 
 There is no `types` arm: this is a Julia repository with no static type checker
 and no formatter configured, so `test/runtests.jl` and `scripts/lint.py` are the
 checked contract. Add a `types` arm only together with the checker it runs.
+
+## Measurement provenance
+
+The [measurement receipt](../_generated/gate-receipt.json) records the parser
+that ran. The [table](../_generated/gate.md) compares the measured version and
+full source commit with the top-level tag and commit in
+[the pin](../../specs/gnn-pin.json). A tag can stay the same while its commit
+changes. When either field differs, the table labels the GNN pass as historical
+and `./run.sh docs` reports that the current pin has no measurement in this
+receipt. A successful documentation check verifies the comparison only.
+
+After a pin change, `./run.sh measure --render` rebuilds the table from the
+saved receipt without running an arm or rewriting any measurements. To obtain
+fresh evidence, prepare the [GNN inputs](gnn_conformance.md#prepare-the-shared-inputs)
+and run `./run.sh measure`. New successful GNN measurements require a matching
+parser identity from the validator's JSON output. The recorded origin distinguishes
+an explicit source tree from a verified installation.
 
 ## Numerical and illustration checks
 
