@@ -14,7 +14,6 @@ from scripts import gate_report as report
 class GateReportTest(unittest.TestCase):
     def setUp(self):
         self.pin = json.loads(report.PIN.read_text(encoding="utf-8"))
-        receipt = json.loads(report.RECEIPT.read_text(encoding="utf-8"))
         self.facts = {
             "version": self.pin["tag"].removeprefix("v"),
             "commit": self.pin["commit"],
@@ -23,7 +22,16 @@ class GateReportTest(unittest.TestCase):
             "arm": "gnn", "command": "./run.sh gnn", "exit": 0,
             "seconds": 0.0, "gnn": self.facts,
         }
-        self.receipt = dict(receipt, arms=[self.arm])
+        self.receipt = {
+            "schema": report.SCHEMA,
+            "recorded": "2026-01-01T00:00:00Z",
+            "host": {
+                "system": "test", "machine": "test", "julia": None,
+                "python": "3.12", "uv": None,
+            },
+            "repository": {"commit": "a" * 40, "dirty": False},
+            "arms": [self.arm],
+        }
         work = tempfile.TemporaryDirectory()
         self.addCleanup(work.cleanup)
         root = Path(work.name)
