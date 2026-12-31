@@ -10,6 +10,7 @@
 #   ./run.sh docs           relative links, the docs hub, generated numbers
 #   ./run.sh gnn            the pinned GNN conformance check
 #   ./run.sh measure        time every arm and refresh docs/_generated/gate.md
+#   ./run.sh measure --render   update the pin comparison from the saved receipt
 #   ./run.sh all            lint, full, docs, gnn (the arms a release needs)
 #
 # Environment:

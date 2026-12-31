@@ -26,7 +26,7 @@ This repository is a small public Julia project environment for Active Inference
 - `examples/generated/static_perception.jl` is generated. Do not edit it by hand: change the document and run `./run.sh gnn`, which re-renders and drift-checks it.
 - When source code or tests change, update the getting-started guide and this file.
 - Add gate behavior to `run.sh` and document it in `docs/guides/gate.md`; never put a second copy of an arm's command in the workflow or the docs.
-- Do not hand-write measured numbers. `./run.sh measure` writes `docs/_generated/gate.md`, and the `docs` arm fails when the table disagrees with its receipt.
+- `./run.sh measure` records real measurements. After a pin change, `./run.sh measure --render` can update the historical comparison in `docs/_generated/gate.md` without changing the receipt. Never assign a previous measurement to a new pin. The `docs` arm checks the table against both the receipt and the current pin.
 - `full` must explicitly select the full suite regardless of inherited `ACTINF_RXINFER_TEST_ARM`. Provisioning must invalidate stale success markers before mutation and publish a replacement only after every step succeeds; `test/test_run_gate.py` covers these transitions.
 - Keep checked-bootstrap and complete-manifest admission across every direct and child entry. Execute the same checked bytes under a non-GNN identity and keep actual GNN calls inside qualification through exit revalidation. Installed-origin failure never authorizes source fallback. Explicit-source proof does not certify an installed runtime, hosted delivery or scientific execution.
 - Do not commit secrets, credentials, private paths, generated local manifests, or machine-specific artifacts. `Manifest.toml` and `docs/_build/` stay ignored.

@@ -23,8 +23,9 @@ covers the optional render workflow.
   `docs/documentation-index.md` to list every long-lived one.
 - [`gate_report.py`](gate_report.py) — the `measure` arm and the second half of
   `docs`. It times each arm once, writes `docs/_generated/gate-receipt.json`,
-  renders `docs/_generated/gate.md` from it, and with `--check` fails when the
-  committed table disagrees with the receipt.
+  and renders `docs/_generated/gate.md`. `--check` verifies the table against
+  the receipt and current parser pin. `--render` refreshes the comparison
+  without running an arm or writing the receipt.
 - [`gnn_source.py`](gnn_source.py) — binds the independently reviewed bootstrap
   and complete v6.0.0 manifest. It executes the same checked bytes as a non-GNN
   module and delegates pin normalization, source/origin admission and checking
