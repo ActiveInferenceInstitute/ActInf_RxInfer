@@ -10,13 +10,13 @@ selects that artifact deliberately, and never claims installed-origin proof.
 from __future__ import annotations
 
 import argparse
-from contextlib import contextmanager
 import hashlib
 import json
 import os
-from pathlib import Path
 import sys
 import types
+from contextlib import contextmanager
+from pathlib import Path
 from typing import Any, Iterator
 
 ROOT = Path(__file__).resolve().parents[1]
