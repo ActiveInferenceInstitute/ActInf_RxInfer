@@ -75,10 +75,10 @@ def working_tree_files() -> list[str]:
             check=True,
             capture_output=True,
         ).stdout
-    except FileNotFoundError:
-        raise SystemExit("lint: git is required to enumerate files")
+    except FileNotFoundError as exc:
+        raise SystemExit("lint: git is required to enumerate files") from exc
     except subprocess.CalledProcessError as exc:
-        raise SystemExit(f"lint: git ls-files failed: {exc.stderr.decode()}")
+        raise SystemExit(f"lint: git ls-files failed: {exc.stderr.decode()}") from exc
     return sorted({name for name in payload.decode().split("\0") if name})
 
 
@@ -92,8 +92,8 @@ def check_julia(paths: list[str], julia: str) -> list[str]:
             capture_output=True,
             text=True,
         )
-    except FileNotFoundError:
-        raise SystemExit(f"lint: julia interpreter {julia!r} was not found")
+    except FileNotFoundError as exc:
+        raise SystemExit(f"lint: julia interpreter {julia!r} was not found") from exc
     if completed.returncode == 0:
         return []
     findings = [line for line in completed.stdout.splitlines() if line.strip()]

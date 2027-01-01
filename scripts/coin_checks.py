@@ -1,9 +1,10 @@
 """Check this paper's positive-integer Beta fixture without Julia or plotting."""
 
-import tomllib
 from hashlib import sha256
 from math import comb, fsum, isclose, log, sqrt
 from pathlib import Path
+
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "docs" / "manuscript"
